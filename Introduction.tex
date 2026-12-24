@@ -1,0 +1,298 @@
+\documentclass[12pt,aspectratio=169,t]{beamer}
+\usepackage{amsmath,amssymb}
+\usepackage{verbatim}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz} 
+\usepackage{ragged2e}
+\apptocmd{\frame}{}{\justifying}{}
+\usepackage{fontawesome5}
+\usetikzlibrary{shapes.geometric, positioning, arrows.meta}
+\graphicspath{{timages/}} 
+% Packages
+%------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{pifont} % Required for \ding symbols
+\usetheme{Madrid}%Berlin,EastLansing
+%\useoutertheme{miniframes}
+%\usecolortheme{default}
+\usecolortheme{beaver} 
+%\usecolortheme{crane}
+\usefonttheme{serif}
+% 1. Define custom colors using the xcolor package syntax
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{LightIce}{RGB}{240, 244, 248}
+\definecolor{AccentCoral}{RGB}{235, 104, 76}
+\definecolor{carmine}{rgb}{0.59, 0.0, 0.09}
+\definecolor{customcolor}{rgb}{0.16, 0.43, 0.75}
+\definecolor{DBUBlue}{RGB}{25,75,135}
+\definecolor{DBUGreen}{RGB}{35,130,85}
+\definecolor{DBUPurple}{RGB}{110,70,145}
+\definecolor{DBUOrange}{RGB}{220,125,35}
+\definecolor{DarkGray}{RGB}{55,55,55}
+% 2. Apply colors to specific Beamer elements
+% Change global structure (bullet points, enumeration numbers, etc.)
+%\setbeamercolor{structure}{fg=carmine}
+\setbeamercolor{titlelike}{parent=structure,bg=DeepNavy, fg=white}
+% Change the slide header (frame title) background and text
+\setbeamercolor{frametitle}{bg=DeepNavy, fg=white}
+
+% Change the main presentation background canvas
+\setbeamercolor{background canvas}{bg=white}
+
+% Change standard text color
+
+% Change block element colors (headers and body background)
+\setbeamercolor{structure}{fg=DBUBlue,bg=white}
+\setbeamercolor{frametitle}{bg=DBUBlue,fg=white}
+\setbeamercolor{title}{bg=DBUBlue,fg=white}
+%\setbeamercolor{block title}{bg=DeepNavy, fg=white}
+%\setbeamercolor{block body}{bg=white, fg=black}
+
+% Change alert text color
+\setbeamercolor{alerted text}{fg=AccentCoral}
+\setbeamercolor{author in head/foot}{fg=white, bg=customcolor}
+\setbeamercolor{title in head/foot}{fg=black, bg=gray!30}
+\setbeamercolor{date in head/foot}{fg=white, bg=black}
+% Code formatting
+\lstset{
+	language=[LaTeX]TeX,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	commentstyle=\color{green!50!black},
+	frame=single
+}
+%\pgfplotsset{compat=1.18}
+
+
+\title[Introduction]{Mastering \LaTeX~ for Research Writing and  Professional Academic Document Preparation}
+
+%\subtitle{Day One: Introduction to LaTeX}
+\author[Yimam~A.,Halid~A.\&Gizachew K.]{Yimam~Alemu(MSc)\inst{1} \and Halid Awell(MSc)\inst{1} \and Gizachew Kifelew \inst{2} }
+\institute[DBU]{
+	\inst{1} Department of Electrical and Computer Engineering, Debre Berhan  University\\
+	\inst{2} Department of Mathematics,Debre Berhan  University
+	}
+%\date{\today}
+
+\begin{document}
+	
+	%------------------------------------------------
+	\begin{frame}
+		\titlepage
+		\begin{center}		
+		{\small \textcolor{blue}{Research and Technology Transfer Vice president office}\\
+		\textcolor{blue}{Research Publication, Ethics and Extension Directorate}\\
+		\textcolor{blue}{Research Output and Publication Office}}
+	\end{center}
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}{Contents}
+		\tableofcontents
+	\end{frame}
+	\section{Introduction}
+	\begin{frame}
+		\frametitle{Introduction}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+		\item <1->  \LaTeX~ software is primarily used for typesetting complex ,text heavy and highly structured documents where precise layout and professional typography are required.
+		\item <2->  Because it separates content from design ,it is widely utilized across academia,engineering and industry to automate formatting.
+		\item <3->  As open source software ,it is free to download and use,making it an economical choice for document preparation.
+		\end{itemize}
+	\end{frame}
+	\section{Training Goal and Objectives}
+	\begin{frame}{Training Goal and Objectives}
+		
+		\textbf{Goal}
+		
+		\vspace{0.2cm}
+		
+	\begin{itemize}
+	\item[\ding{43}] 	To equip instructors and researchers with practical skills in using \LaTeX{} for professional academic writing and technical documentation.
+	\end{itemize}
+		
+		\vspace{0.5cm}
+		\pause
+		\textbf{Specific Objectives}
+		
+		\begin{itemize}
+			
+			\item Prepare research proposals
+			
+			\item Write journal articles
+			
+			\item Develop MSc/PhD theses
+			
+			\item Manage references automatically
+			
+			\item Produce professional presentations
+			
+			\item Develop institutional document templates
+			
+		\end{itemize}
+		
+	\end{frame}
+	\section{Expected Learning Outcomes}
+	\begin{frame}{Expected Learning Outcomes}
+		
+		Upon successful completion of the training,
+		participants will be able to:
+		
+		\bigskip
+		
+		\begin{block}{Knowledge}
+			
+			\begin{itemize}
+				\item Interpret the \LaTeX{} document preparation system.
+				\item Explain the structure of a \LaTeX{} document.
+				\item Describe the \LaTeX{} compilation process.
+			\end{itemize}
+			
+		\end{block}
+		
+		\bigskip
+		\pause
+		\begin{block}{Skills}
+			
+			\begin{itemize}
+				\item Create professional reports.
+				\item Develop journal articles.
+				\item Produce thesis chapters.
+				\item Prepare conference presentations.
+			\end{itemize}
+			
+		\end{block}
+		
+	\end{frame}
+	
+	\begin{frame}
+		\frametitle{Cont...}
+		%\framesubtitle{subtitle}
+		\begin{block}{Attitude}
+			\begin{itemize}
+				\item Develop confidence in preparing professional well structured academic documents.
+			\end{itemize}			
+		\end{block}		
+		
+	\end{frame}
+\section{Training Philosophy}
+	\begin{frame}
+		\frametitle{Training Philosophy}
+		%\framesubtitle{subtitle}
+		\begin{tcolorbox}[
+			colback=blue!5!white,    % Background color (5% blue, 95% white)
+			colframe=blue!75!black,  % Border color (75% blue, 25% black)
+			title=Training Philosophy,      % Title text
+			fonttitle=\bfseries,     % Bold title font
+			arc=2mm                  % Rounded corners radius
+			]
+			\begin{itemize}
+	\item\alert{ Learning \LaTeX{} is not about replacing Microsoft Word}
+	\item It is about producing professional, consistent and publication quality documents efficiently.
+			\end{itemize}
+		\end{tcolorbox}
+	\end{frame}
+	\section{Training Schedule}
+	\begin{frame}{Training Schedule}
+		
+		\small
+		
+		\begin{table}
+			\centering
+			\begin{tabular}{ll}
+				\toprule
+				\textbf{Day} & \textbf{Topics} \\
+				\midrule
+				Day 1 & Introduction to LaTeX and Document Preparation \\
+				Day 2 & Mathematical Equations, Tables, Figures, and Graphics \\
+				Day 3 & Reference Management,Large Documents and Beamer \\
+			\bottomrule
+			\end{tabular}
+		\end{table}
+	\begin{alertblock}{Note:}
+Each day combines 
+\begin{itemize}
+	\item Lectures
+	\item  Demonstrations 
+	\item  Practical Exercises
+\end{itemize}
+	\end{alertblock}
+	
+	\end{frame}
+	\section{Training Methodology}
+	\begin{frame}
+		\frametitle{Training Methodology}
+		
+		\begin{itemize}
+			\item Interactive lectures
+			\item Live demonstrations
+			\item Hands-on laboratory sessions
+			\item Individual and group exercises
+			\item Mini project and presentation
+		\end{itemize}
+		\pause
+		\begin{tcolorbox}[title=\textbf{\large 	Generally},colback=purple!5!white,colframe=purple!75!white]
+			{\large 30--40\% Theory and	70--60 \% Practical}
+		\end{tcolorbox}
+	\end{frame}
+\begin{frame}
+	\frametitle{Required Softwares}
+Throughout the training we will use
+	\begin{itemize}
+		\item MikTeX--Distribution System for windows
+		\item TeXstudio--Editor
+		\item SumatraPDF--PDF reader
+		\item Overleaf--Online editor(optional)
+	\end{itemize}
+\begin{figure}
+	\centering
+	\begin{minipage}{0.32\textwidth}
+		\centering
+	\includegraphics[scale=0.12,width=0.7\textwidth]{miktex} 
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.32\textwidth}
+		\centering
+	\includegraphics[scale=0.08,width=0.7\textwidth]{texstudio}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.32\textwidth}
+		\centering
+	\includegraphics[scale=0.5,width=0.55\textwidth]{sumatra}
+	\end{minipage}
+\end{figure}
+\end{frame}
+\begin{frame}
+	\frametitle{Cont...}
+	%\framesubtitle{subtitle}
+	\begin{quote}
+	{\LARGE 	\textcolor{blue}{"I do not teach anyone I only provide the environment in which they can learn"}}
+	\end{quote} 
+\begin{flushright}
+		\texttt{Alebert Einstein}
+\end{flushright}
+\end{frame}
+%------------------------------------------------
+\begin{frame}[c]
+	\transduration{2}
+	%{\scalebox{10}[10]{\color{violet}\faQuestionCircle[regular]} }
+	\begin{center}
+		{\huge \color{black} \textbf{Thank You!}}
+	\end{center}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.15\linewidth]{emoji3}
+	\end{figure}
+	
+		
+\end{frame}
+
+%------------------------------------------------
+
+\end{document}

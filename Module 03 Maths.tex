@@ -1,0 +1,626 @@
+\documentclass[12pt,aspectratio=169,t]{beamer}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{verbatim}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{ragged2e}
+\apptocmd{\frame}{}{\justifying}{}
+\usepackage{fontawesome5}
+\usetikzlibrary{shapes.geometric, positioning, arrows.meta}
+\graphicspath{{timages/}}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{pifont}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\usefonttheme{serif}
+
+% ---- Colors (shared with Deck 1) ----
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{LightIce}{RGB}{240, 244, 248}
+\definecolor{AccentCoral}{RGB}{235, 104, 76}
+\definecolor{carmine}{rgb}{0.59, 0.0, 0.09}
+\definecolor{customcolor}{rgb}{0.16, 0.43, 0.75}
+\definecolor{DBUBlue}{RGB}{25,75,135}
+\definecolor{DBUGreen}{RGB}{35,130,85}
+\definecolor{DBUPurple}{RGB}{110,70,145}
+\definecolor{DBUOrange}{RGB}{220,125,35}
+\definecolor{DarkGray}{RGB}{55,55,55}
+
+% ---- Beamer element colors ----
+\setbeamercolor{titlelike}{parent=structure,bg=DeepNavy, fg=white}
+\setbeamercolor{frametitle}{bg=DBUBlue, fg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=DBUBlue,bg=white}
+\setbeamercolor{title}{bg=DBUBlue,fg=white}
+\setbeamercolor{block title}{bg=DeepNavy, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+\setbeamercolor{alerted text}{fg=red}
+\setbeamercolor{author in head/foot}{fg=white, bg=customcolor}
+\setbeamercolor{title in head/foot}{fg=black, bg=gray!30}
+\setbeamercolor{date in head/foot}{fg=white, bg=black}
+
+\lstset{
+	language=[LaTeX]TeX,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{blue},
+	commentstyle=\color{green!50!black},
+	frame=single
+}
+
+% ---- Reusable boxes ----
+\newtcolorbox{dbuinfo}[1][Info]{
+	colback=blue!5!white, colframe=blue!75!black,
+	title=#1, fonttitle=\bfseries, arc=2mm
+}
+\newtcolorbox{dbugoal}[1][Goal]{
+	colback=purple!5!white, colframe=purple!75!white,
+	title=\textbf{\large #1}, arc=2mm
+}
+
+\title[Mathematical Typesetting in \LaTeX]{Module Three\\Mathematical Typesetting in \LaTeX}
+\author[Yimam~A., Halid~A.\& Gizachew K.]{Yimam~Alemu(MSc)\inst{1} \and Halid Awell(MSc)\inst{1} \and Gizachew Kifelew(PhD cand.) \inst{2} }
+\institute[DBU]{
+	\inst{1} Department of Electrical and Computer Engineering, Debre Berhan University \\
+	\inst{2} Department of Mathematics,Debre Berhan University
+}
+\date{\today}
+
+\begin{document}
+	
+	%------------------------------------------------
+	\begin{frame}
+		\titlepage
+		\begin{center}
+			{\small Research and Technology Transfer Vice president office\\
+				Research Publication, Ethics and Extension Directorate\\
+				Research Output and Publication Office}
+		\end{center}
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}{Module Overview}
+		\tableofcontents
+	\end{frame}
+	
+	%================================================
+	\section{Introduction}
+	%================================================
+	
+	\begin{frame}{Introduction}
+		\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,
+			title=Why \LaTeX{} for Mathematics?,fonttitle=\bfseries,arc=2mm]
+			\begin{itemize}
+				\item \LaTeX{} is \alert{renowned for its superior mathematical typesetting}.
+				\item It produces \alert{publication-quality mathematics} with minimal effort.
+			\end{itemize}
+		\end{tcolorbox}
+	\end{frame}
+	
+	\begin{frame}[fragile]{Math Packages}
+		Essential packages for advanced mathematics:
+		\begin{itemize}
+			\item \verb|\usepackage{amsmath}|   --- Advanced math environments
+			\item \verb|\usepackage{amssymb}|   --- Additional symbols
+			\item \verb|\usepackage{mathtools}| --- Enhanced amsmath
+			\item \verb|\usepackage{amsthm}| --- For theorems and proofs
+			\item \verb|\usepackage{physics}|   --- Physics notation
+			\item \verb|\usepackage{siunitx}|   --- SI units
+		\end{itemize}
+		\begin{alertblock}{Tip}
+			Load \texttt{amsmath} and \texttt{amssymb} in every math-heavy document.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}[fragile]{Math Modes}
+	\begin{enumerate}
+			\item \textbf{Inline Math Mode}\\
+			For math within text, use \verb|$...$| or \verb|\(...\)|.\\
+			The famous equation $E = mc^2$ was discovered by Einstein.\\
+			We can also write \(a^2 + b^2 = c^2\) for the Pythagorean theorem.
+			
+			\item \textbf{Display Math Mode}\\
+			For centered equations on their own line, use \verb|\[...\]| or the
+			\texttt{equation} environment.\\
+			The quadratic formula is:
+			\[x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\]
+			For numbered equations:
+			\begin{equation}
+				\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+			\end{equation}
+		\end{enumerate}
+	\end{frame}
+	
+	%================================================
+	\section{Basic Math Elements}
+	%================================================
+	
+	\begin{frame}{Superscripts and Subscripts}
+		
+		\begin{table}
+			\centering
+				\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\^{}}   & Caret      & Superscript (power)   & $x^2,\; x^{10},\; x^{n+1}$ \\
+				\texttt{\_}     & Underscore & Subscript (index)     & $x_1,\; x_{10},\; x_{i,j}$, $\text{H}_2\text{O}$, $\text{CO}_2$ \\
+				\texttt{\{\}}   & Braces     & Group multiple chars  & $x_1^{n+1},\; a_n^{k+1}$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	\begin{frame}{Fractions}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash frac\{\}\{\}} & Frac       & Fraction (numerator / denominator) & $\frac{1}{2},\; \frac{a}{b}$ \\
+				\texttt{\{\}}                        & Braces     & Group each part                    & $\frac{1}{1 + \frac{1}{2}}$ \\
+				\texttt{\textbackslash displaystyle} & Displaystyle & Full-size fraction inline        & $\displaystyle\frac{a+b}{c+d}$ \\
+				\texttt{/} or \texttt{\^{}\_\_}      & Slash      & Inline shorthand fraction          & $a/b$ \; or \; $^a/_b$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	\begin{frame}{Roots}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash sqrt\{\}}      & Sqrt        & Square root                       & $\sqrt{2},\; \sqrt{x^2 + y^2}$ \\
+				\texttt{\textbackslash sqrt[n]\{\}}   & Sqrt with [n] & $n$-th root (optional argument)   & $\sqrt[3]{8},\; \sqrt[n]{x}$ \\
+				\texttt{\{\}}                          & Braces      & Group the radicand                & $\sqrt{2 + \sqrt{3}}$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	%================================================
+	\section{Common Math Symbols}
+	%================================================
+	
+	\begin{frame}{Greek Letters}
+		\begin{columns}[T,onlytextwidth]
+			
+			%----------- LEFT: LOWERCASE + UPPERCASE -----------
+			\begin{column}{0.58\textwidth}
+				\begin{block}{Lowercase}
+					\small
+					\begin{tabular}{@{}llll@{}}
+						\toprule
+						\textbf{Command} & \textbf{Symbol} & \textbf{Command} & \textbf{Symbol} \\
+						\midrule
+						\texttt{\textbackslash alpha}   & $\alpha$   & \texttt{\textbackslash theta}  & $\theta$ \\
+						\texttt{\textbackslash beta}    & $\beta$    & \texttt{\textbackslash lambda} & $\lambda$ \\
+						\texttt{\textbackslash gamma}   & $\gamma$   & \texttt{\textbackslash mu}     & $\mu$ \\
+						\texttt{\textbackslash delta}   & $\delta$   & \texttt{\textbackslash pi}     & $\pi$ \\
+						\texttt{\textbackslash epsilon} & $\epsilon$ & \texttt{\textbackslash sigma}  & $\sigma$ \\
+						\texttt{\textbackslash phi}     & $\phi$     &                                & \\
+						\bottomrule
+					\end{tabular}
+				\end{block}
+			\end{column}
+			
+			%----------- RIGHT: UPPERCASE + VARIANTS -----------
+			\begin{column}{0.38\textwidth}
+				\begin{block}{Uppercase}
+					\small
+					\begin{tabular}{@{}ll@{}}
+						\toprule
+						\textbf{Command} & \textbf{Symbol} \\
+						\midrule
+						\texttt{\textbackslash Gamma}   & $\Gamma$ \\
+						\texttt{\textbackslash Delta}   & $\Delta$ \\
+						\texttt{\textbackslash Theta}   & $\Theta$ \\
+						\texttt{\textbackslash Lambda}  & $\Lambda$ \\
+						\texttt{\textbackslash Sigma}   & $\Sigma$ \\
+						\texttt{\textbackslash Phi}     & $\Phi$ \\
+						\bottomrule
+					\end{tabular}
+				\end{block}
+				
+				\begin{block}{Variants}
+					\small
+					$\epsilon$ \; vs \; $\varepsilon$ \qquad
+					$\phi$ \; vs \; $\varphi$
+				\end{block}
+			\end{column}
+			
+		\end{columns}
+	\end{frame}
+	
+	\begin{frame}{Operators and Relations}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{+ -}                       & Plus, Minus  & Addition, subtraction     & $a + b - c$ \\
+				\texttt{\textbackslash times}      & Times        & Multiplication            & $a \times b$ \\
+				\texttt{\textbackslash div}        & Div          & Division                  & $a \div b$ \\
+				\texttt{< > \textbackslash leq \textbackslash geq} & Comparison & Less/greater, $\leq$, $\geq$ & $a < b \leq c \geq d > e$ \\
+				\texttt{\textbackslash neq \textbackslash approx \textbackslash equiv} & Relations & Not equal, approx., equivalent & $a \neq b \approx c \equiv d$ \\
+				\texttt{\textbackslash cup \textbackslash cap \textbackslash subset} & Set ops & Union, intersection, subset & $A \cup B \cap C \subset D$ \\
+				\texttt{\textbackslash in \textbackslash notin} & Membership & In, not in          & $x \in A,\; y \notin B$ \\
+				\texttt{\textbackslash land \textbackslash lor \textbackslash implies} & Logic & And, or, implies        & $p \land q \lor r \implies s$ \\
+				\texttt{\textbackslash forall \textbackslash exists} & Quantifiers & For all, there exists & $\forall x\, \exists y$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	\begin{frame}{Arrows}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash rightarrow}, \texttt{\textbackslash leftarrow}      & Right/Left arrow    & Direction                            & $\rightarrow,\; \leftarrow$ \\
+				\texttt{\textbackslash leftrightarrow}                                     & Left-right arrow    & Bidirectional                        & $\leftrightarrow$ \\
+				\texttt{\textbackslash Rightarrow}, \texttt{\textbackslash Leftarrow}      & Double arrow        & Implication                          & $\Rightarrow,\; \Leftarrow$ \\
+				\texttt{\textbackslash Leftrightarrow}                                     & Double both ways    & Equivalence                          & $\Leftrightarrow$ \\
+				\texttt{\textbackslash longrightarrow}, \texttt{\textbackslash longleftarrow} & Long arrow       & Extended arrow                       & $\longrightarrow,\; \longleftarrow$ \\
+				\texttt{\textbackslash uparrow}, \texttt{\textbackslash downarrow}         & Up/Down arrow       & Vertical direction                   & $\uparrow,\; \downarrow$ \\
+				\texttt{\textbackslash updownarrow}                                        & Up-down arrow       & Vertical bidirectional               & $\updownarrow$ \\
+				\texttt{\textbackslash nearrow}, \texttt{\textbackslash searrow}           & Diagonal arrows     & NE / SE direction                    & $\nearrow,\; \searrow$ \\
+				\texttt{\textbackslash swarrow}, \texttt{\textbackslash nwarrow}           & Diagonal arrows     & SW / NW direction                    & $\swarrow,\; \nwarrow$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	%================================================
+	\section{Functions and Operators}
+	%================================================
+	
+	\begin{frame}{Standard Functions}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash sin}, \texttt{\textbackslash cos}, \texttt{\textbackslash tan} & Trigonometric & Sine, cosine, tangent & $\sin\theta,\; \cos\theta,\; \tan\theta$ \\
+				\texttt{\textbackslash log}, \texttt{\textbackslash ln}    & Logarithms  & Base-10 log, natural log      & $\log x,\; \ln x,\; \log_2 x$ \\
+				\texttt{\textbackslash lim\_\{\}}                            & Limit       & Limit as variable approaches  & $\displaystyle\lim_{x \to 0} \frac{\sin x}{x} = 1$ \\
+				\texttt{\textbackslash min}, \texttt{\textbackslash max}    & Extrema     & Minimum, maximum              & $\min(a,b),\; \max(a,b)$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			Always use \texttt{\textbackslash sin}, not \texttt{sin} --- otherwise
+			\LaTeX{} treats it as $s \cdot i \cdot n$.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Sums and Products}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash sum\_\{\}\^\{\}}     & Sum     & Summation with lower/upper limits & $\displaystyle\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$ \\
+				\texttt{\textbackslash prod\_\{\}\^\{\}}    & Prod    & Product with lower/upper limits   & $\displaystyle\prod_{i=1}^{n} i = n!$ \\
+				\texttt{\textbackslash substack\{\}}         & Substack & Multiple lines in limits          & $\displaystyle\sum_{\substack{i=1 \\ i \neq j}}^{n} a_i$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			Limits go \alert{below and above} in display math (\texttt{\textbackslash displaystyle})
+			and to the \alert{right} in inline math.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Integrals and Derivatives}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textquotesingle}, \texttt{\textquotesingle\textquotesingle} & Prime    & First, second derivative              & $f'(x),\; f''(x),\; f^{(n)}(x)$ \\
+				\texttt{\textbackslash frac\{d\}\{dx\}}                 & d/dx     & Ordinary derivative                  & $\dfrac{df}{dx},\; \dfrac{d^2f}{dx^2}$ \\
+				\texttt{\textbackslash partial}                          & Partial  & Partial derivative                   & $\dfrac{\partial f}{\partial x}$ \\
+				\texttt{\textbackslash int}, \texttt{\textbackslash int\_a\^b} & Integral & Indefinite / definite integral   & $\int f(x)\,dx,\; \int_a^b f(x)\,dx$ \\
+				\texttt{\textbackslash iint}, \texttt{\textbackslash iiint} & Multiple & Double / triple integral          & $\iint_D f(x,y)\,dx\,dy$ \\
+				\texttt{\textbackslash oint}                             & Contour  & Closed-line integral                 & $\oint_C \vec{F}\cdot d\vec{r}$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+		
+	%================================================
+	\section{Matrices and Arrays}
+	%================================================
+	
+	\begin{frame}{Basic Matrices}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{pmatrix} & p-matrix & Parenthesis matrix  & $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ \\
+				\texttt{bmatrix} & b-matrix & Bracket matrix      & $\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}$ \\
+				\texttt{vmatrix} & v-matrix & Determinant matrix  & $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			The letter before \texttt{matrix} tells \LaTeX{} which \alert{delimiter} to draw:
+			\texttt{p} = parentheses, \texttt{b} = brackets, \texttt{v} = vertical bars.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Advanced Arrays}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{array\{\}\{cc|c\}}      & Array       & Custom column alignment and rules & $\left[\begin{array}{cc|c} 1 & 2 & 3 \\ 4 & 5 & 6 \end{array}\right]$ \\
+				\texttt{cases}                   & Cases       & Piecewise function                & $f(x) = \begin{cases} x^2 & x \geq 0 \\ -x & x < 0 \end{cases}$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			\texttt{array} gives full control: \texttt{c}, \texttt{l}, \texttt{r} align columns;
+			\texttt{|} draws a vertical rule.
+		\end{alertblock}
+	\end{frame}
+	
+\begin{frame}{Spacing in Math Mode}
+	\begin{table}
+		\centering
+		\small
+		\begin{tabular}{@{}clll@{}}
+			\toprule
+			\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+			\midrule
+			\texttt{\textbackslash,}       & Thin space      & Small gap               & $a\,b$ \\
+			\texttt{\textbackslash:}       & Medium space    & Medium gap              & $a\:b$ \\
+			\texttt{\textbackslash;}       & Thick space     & Large gap               & $a\;b$ \\
+			\texttt{\textbackslash quad}   & Quad            & One quad width          & $a\quad b$ \\
+			\texttt{\textbackslash qquad}  & Double quad     & Two quad widths         & $a\qquad b$ \\
+			\texttt{\textbackslash!}       & Negative thin   & Reduce gap              & $a\!b$ \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\vspace{0.2cm}
+	\begin{alertblock}{Note}
+		Ordinary spaces in math mode are \alert{ignored}. Use these commands to
+		control spacing explicitly.
+	\end{alertblock}
+\end{frame}
+
+%================================================
+	\section{Advanced Features}
+	%================================================
+	
+	\begin{frame}[fragile]{Theorem Environments}
+		\begin{table}
+			\centering
+			\scriptsize
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+\texttt{theorem}    & Theorem     & Formal statement to be proved & \textit{For a right triangle,} $a^2 + b^2 = c^2$ \\
+\texttt{proof}      & Proof       & Justification of a theorem    & \textit{Consider a square with side } $a+b$ \\
+\texttt{lemma}      & Lemma       & Helper result used in a proof & \textit{If } $p \Rightarrow q$, \textit{then } $\neg q \Rightarrow \neg p$ \\
+\texttt{definition} & Definition  & Introduces new terminology    & \textit{A prime is a number } $>1$ \textit{with no divisors} \\
+				\texttt{corollary}  & Corollary   & Direct consequence of a theorem & \textit{The sum of angles is } $180^\circ$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			All theorem-like environments must be declared in the \alert{preamble}
+			with \texttt{\textbackslash newtheorem}.\\
+	\verb|\newtheorem{theorem}{Theorem}[section]|--numbered by section(e.g.,Theorem 1.1)
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Aligning Equations}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{align}         & Align       & Multi-line aligned equations & $\begin{aligned} 2x + 3y &= 7 \\ x - y &= 1 \end{aligned}$ \\
+				\texttt{\&}            & Ampersand   & Alignment point (on the $=$)  & \textit{place } \texttt{\&} \textit{ before } $=$ \\
+				\texttt{\textbackslash\textbackslash} & Row break & Starts a new aligned line & \textit{end each line with } \texttt{\textbackslash\textbackslash} \\
+				\texttt{aligned}       & Aligned     & Inline align inside math      & $(x+y)^2 = x^2 + 2xy + y^2$ \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Note}
+			Align on \alert{relations} (like $=$, $\leq$, $\Rightarrow$), not on variables.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Basic Equation Numbering}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{equation}   & Equation     & One auto-numbered equation      & $E = mc^2 $ \; (1) \\
+				\texttt{\textbackslash label}     & Label        & Names the equation for reference & \texttt{\textbackslash label\{eq:energy\}} \\
+				\texttt{\textbackslash eqref}     & Eqref        & Refers to equation (with parens) & \textit{see } \eqref{eq:energy} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Key Point}
+			Numbering is \alert{automatic} --- \LaTeX{} manages the counter for you.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Suppressing a Number}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash nonumber}   & Nonumber & Suppresses number on one line   & $2x + 3y = 7$ \textit{(no number)} \\
+				\texttt{\textbackslash notag}      & Notag    & Same effect as \texttt{\textbackslash nonumber} & $x - y = 1 $ \;(2) \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Use Case}
+			Useful inside \texttt{align} when only \alert{one line} deserves a number.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Manual Numbering with \texttt{\textbackslash tag}}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash tag\{\}}       & Tag       & Overrides the auto number   & $E = mc^2$ \quad($\star$) \\
+				\texttt{\textbackslash tag\{Eq.~A\}}  & Named tag & Custom label form           & $F = ma$ \quad(Eq.~A) \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Caution}
+			\texttt{\textbackslash tag} changes display but \alert{not the counter}.
+			Use sparingly --- only for starred or lettered equations.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Sub-Numbering with \texttt{subequations}}
+		\begin{table}
+			\centering
+			\resizebox{\textwidth}{!}{
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{subequations} & Subequations & Groups related equations with sub-numbers & (1a), (1b), (1c) \\
+				\texttt{align}        & Align        & Aligns the inner lines on $=$              & $x+y=5,\; x-y=1,\; xy=6$ \\
+				\bottomrule
+			\end{tabular}
+		}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Pattern}
+			\texttt{subequations} \alert{adds a letter} to each inner equation and
+			increments the parent counter once for the whole block.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Referring to Equations}
+		\begin{table}
+			\centering
+			\small
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning}  \\
+				\midrule
+				\texttt{\textbackslash label\{eq:sum\}}    & Label   & Marks equation for reference   \\
+				\texttt{\textbackslash eqref\{eq:sum\}}    & Eqref   & Auto number with parentheses  \\
+				\texttt{\textbackslash ref\{eq:sum\}}      & Ref     & Number without parentheses    \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{Best Practice}
+			Always \texttt{\textbackslash label} \alert{inside} the equation and
+			reference with \texttt{\textbackslash eqref} --- it adds parentheses
+			automatically.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Practical Pattern: Aligned Sub-Equations}
+		\begin{table}
+			\centering
+			\scriptsize
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning}  \\
+				\midrule
+				\texttt{subequations} + \texttt{align} & Grouped block & Three related equations with sub-numbers \\
+				\texttt{\textbackslash eqref\{eq:new\}--\textbackslash eqref\{eq:mom\}} & Range & Cites a range of sub-equations\\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}
+		\begin{alertblock}{When to Use}
+			Use \texttt{subequations} whenever you have a \alert{group} of related
+			formulas that share a theme.
+		\end{alertblock}
+	\end{frame}
+	\begin{frame}{Practice Exercises}
+		
+		\begin{dbugoal}[Try These!]
+			\small
+			\begin{itemize}
+				\item Euler's Identity: $e^{j\pi}+1=0$
+				\item Gaussian Integral: $\displaystyle\int_{-\infty}^{\infty} e^{-x^{2}}\,dx=\sqrt{\pi}$
+				\item Binomial Theorem: $\binom{n}{k} = \frac{n!}{k!(n-k)!}$
+				\item Maxwell's Equations:
+				\begin{align}
+					\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0} && \text{(Gauss's law)} \\
+					\nabla \cdot \mathbf{B} &= 0 && \text{(Gauss's law for magnetism)} \\
+					\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} && \text{(Faraday's law)} \\
+					\nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t} && \text{(Amp\`ere--Maxwell law)}
+				\end{align}
+			\end{itemize}
+		\end{dbugoal}
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}[c]
+		\begin{center}
+			{\huge \color{black} \textbf{Thank You!}}
+		\end{center}
+	\end{frame}
+	
+	%------------------------------------------------
+\end{document}

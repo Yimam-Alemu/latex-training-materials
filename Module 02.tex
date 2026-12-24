@@ -1,0 +1,969 @@
+\documentclass[t,12pt,aspectratio=169]{beamer}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{verbatim}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz} 
+\usepackage{pdfpages}
+\usepackage{fontawesome5}
+\usetikzlibrary{shapes.geometric, positioning, arrows.meta} 
+% Packages
+%------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,       % False: boxed links; True: colored text
+	urlcolor=blue,         % Color for external hyperlinks (\url and \href)
+	linkcolor=black,       % Color for internal links (sections, TOC, etc.)
+	citecolor=black        % Color for citations (\cite)
+}
+\usetheme{Madrid}
+%\usecolortheme{default}
+\usecolortheme{beaver} 
+%\usecolortheme{crane}
+%\usefonttheme{serif}
+% 1. Define custom colors using the xcolor package syntax
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{LightIce}{RGB}{240, 244, 248}
+\definecolor{AccentCoral}{RGB}{235, 104, 76}
+\definecolor{carmine}{rgb}{0.59, 0.0, 0.09}
+\definecolor{customcolor}{rgb}{0.16, 0.43, 0.75}
+\definecolor{cyanp}{rgb}{0.0, 0.72, 0.92}
+\definecolor{darkred}{rgb}{0.55, 0.0, 0.0}
+\definecolor{mediumblue}{rgb}{0.0, 0.4, 0.65}
+\definecolor{teal}{rgb}{0.0, 0.5, 0.5}
+\definecolor{yaleblue}{rgb}{0.06, 0.3, 0.57}
+% 2. Apply colors to specific Beamer elements
+% Change global structure (bullet points, enumeration numbers, etc.)
+%\setbeamercolor{structure}{fg=carmine}
+
+\setbeamercolor{titlelike}{parent=structure,bg=DeepNavy, fg=white}
+% Change the slide header (frame title) background and text
+\setbeamercolor{frametitle}{bg=DeepNavy, fg=white}
+
+% Change the main presentation background canvas
+\setbeamercolor{background canvas}{bg=LightIce}
+
+% Change standard text color
+\setbeamercolor{normal text}{fg=DeepNavy}
+
+% Change block element colors (headers and body background)
+\setbeamercolor{alerted text}{fg=AccentCoral}
+\setbeamercolor{author in head/foot}{fg=white, bg=customcolor}
+\setbeamercolor{title in head/foot}{fg=black, bg=gray!30}
+\setbeamercolor{date in head/foot}{fg=white, bg=black}
+\title[Document Structure and Text Formatting]{Module Two\\ Document Structure and Text Formatting}
+%\subtitle{Module II: Document Structure and Text Formatting}
+\author[Yimam~A., Halid~A.\& Gizachew K.]{Yimam~Alemu(MSc)\inst{1} \and Halid Awell(MSc)\inst{1} \and Gizachew Kifelew \inst{2} }
+\institute[DBU]{
+	\inst{1} Department of Electrical and Computer Engineering, Debre Berhan University \\
+	\inst{2} Department of Mathematics,Debre Berhan University
+}
+\date{\today}
+
+\begin{document}
+	
+	%-------------------------------------------------
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	%-------------------------------------------------
+	\begin{frame}{Module Overview}
+		\tableofcontents
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Learning Outcomes}
+	
+	\begin{frame}{Learning Outcomes}
+		
+		By the end of this module, participants will be able to:
+		
+		\begin{itemize}
+			\item Understand the structure of a \LaTeX~ document.
+			\item Select appropriate document classes.
+			\item Load and use packages.
+			\item Organize documents using sections and subsections.
+			\item Format text professionally.
+			\item Create lists.
+			\item Control page layout.
+			\item Add headers, footers, and page numbers.
+		\end{itemize}
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Document Structure}
+	
+	\begin{frame}[fragile]{Basic Document Structure}
+		
+		\small
+		
+		\begin{verbatim}
+			\documentclass{article}
+			
+			% Packages
+			
+			\begin{document}
+				
+				Content goes here.
+				
+			\end{document}
+		\end{verbatim}
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\begin{frame}{Main Components}
+		
+		A \LaTeX~ document consists of:
+		
+		\begin{enumerate}
+			
+			\item Document class
+			
+			\item Packages
+			
+			\item Preamble
+			
+			\item Document body
+			
+			\item Content
+			
+		\end{enumerate}
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Document Classes}
+	
+	\begin{frame}{Common Document Classes}
+		\begin{table}
+			\centering
+		\begin{tabular}{ll}
+			
+			\toprule
+			Class & Purpose\\
+			\midrule
+			
+			article & Articles and short reports\\
+			
+			report & Thesis and dissertations\\
+			
+			book & Books\\
+			
+			beamer & Presentations\\
+			
+			letter & Letters\\
+			
+			exam & Examination papers\\
+			moderncv&CV \\
+			\bottomrule
+			
+		\end{tabular}
+\end{table}	
+	\end{frame}
+		%-------------------------------------------------
+	\begin{frame}{Hierarchy of Sections}
+		
+		\begin{itemize}
+			
+			\item Part--article, report, book
+			
+			\item Chapter-- (report/book)
+			
+			\item Section
+			
+			\item Subsection
+			
+			\item Subsubsection
+			
+			\item Paragraph
+			
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}[fragile]
+		\frametitle{Document class options}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item \verb|\documentclass[12pt, a4paper, twocolumn]{report}|
+				\begin{itemize}
+			\item \verb|12pt|--Sets the main body text size. 
+			\item  \verb|a4paper| --European A4 format (210 × 297 mm)
+			\item  \verb|twocolumn|--Splitting the entire page layout into two parallel text columns.
+		\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	
+	
+	%-------------------------------------------------
+	\section{Packages}
+	
+	\begin{frame}[fragile]{Using Packages}
+		
+		\begin{itemize}
+			\item Packages extend \LaTeX{} functionality.
+			\item Mentioned before document begins
+			\item \verb|\usepackage[Parameters]{PackageName}|			
+		\end{itemize}
+		
+		\begin{verbatim}
+			\usepackage{graphicx} % images 
+			\usepackage{amsmath} % Mathematics
+			\usepackage{booktabs} % professional table
+			\usepackage{hyperref} % Hyperlinks
+		\end{verbatim}
+		
+		
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Sectioning}
+	
+	\begin{frame}[fragile]{Creating Sections}
+		
+		\begin{verbatim}
+			\section{Introduction}
+			
+			\subsection{Background}
+			
+			\subsubsection{Motivation}
+			
+			\paragraph
+			
+			\subparagraph
+		\end{verbatim}
+		
+		Automatically numbered.
+		
+		Appears in the Table of Contents.
+		
+	\end{frame}
+	
+
+	\begin{frame}[fragile]\frametitle{Table of contents}
+		\transboxin
+		\begin{itemize}
+			\item \verb*|\tableofcontents|
+			\item Display short title
+			\begin{verbatim}
+				\section[short]{...}
+			\end{verbatim}
+		\end{itemize}
+		\vspace*{1cm}
+		\begin{center}
+			
+			{\color{blue} \scalebox{3}[3]{\faPenSquare}}\\ [0.2cm]
+			{\Large \color{blue} Demo!}
+			
+		\end{center}
+		
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Text Formatting}
+	
+	\begin{frame}[fragile]{Basic Text Formatting}
+		
+		\begin{verbatim}
+			\textbf{Bold}
+			
+			\textit{Italic}
+			
+			\underline{Underline}
+			
+			\emph{Emphasis}
+			
+			\texttt{Typewriter}
+			
+			\textsc{Small Caps}
+			
+			\textsl{slanted}
+		\end{verbatim}
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\begin{frame}{Font Sizes}
+		
+		\small
+		
+		\begin{itemize}
+			
+			\item tiny:{\tiny Mastering \LaTeX~ will save time in academic writing} 
+			
+			\item scriptsize:{\scriptsize Mastering \LaTeX~ will save time in academic writing }
+			
+			\item footnotesize:{\scriptsize Mastering \LaTeX~ will save time in academic writing}
+			
+			\item small:{\small Mastering \LaTeX~ will save time in academic writing}
+			
+			\item normalsize:{\normalsize Mastering \LaTeX~ will save time in academic writing}
+			
+			\item large:{\large Mastering \LaTeX~ will save time in academic writing}
+			
+			\item Large:{\Large Mastering \LaTeX~ will save time in academic writing}
+			
+			\item LARGE {\LARGE Mastering \LaTeX}
+			
+			\item huge {\huge Mastering \LaTeX}	\; Huge {\Huge Mastering \LaTeX}
+			
+		\end{itemize}
+		
+	\end{frame}
+	\begin{frame}[fragile]
+		\frametitle{Changing Text Color}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Use \verb|\usepackage{xcolor}|
+			\item \verb|\textcolor{color}{text}|
+			\item  19 core colors built in the \verb|xcolor| package
+			\item Additional colors can be defined as  \verb|\definecolor{DBUGreen}{RGB}{35,130,85}|
+			\item To change the page color use  \verb|\pagecolor{color}|
+		\end{itemize}
+	\end{frame}
+	%-------------------------------------------------
+\begin{frame}[fragile]{More Colors}
+	\begin{columns}
+		\begin{column}{0.4\textwidth}
+			\color{red}\rule{\linewidth}{2pt}
+				Basic Colors
+			\begin{figure}
+				\centering
+		\includegraphics[width=0.8\linewidth]{timages/color}
+				
+			\end{figure}
+			
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\color{blue}\rule{\linewidth}{2pt}
+			More Colors
+		\begin{itemize}
+			\item For more Latex color definitions visit
+			\url{https://latexcolor.com/}
+	\begin{footnotesize}	
+
+	\item \verb|\definecolor{some}{rgb}{1.0, 0.13, 0.32}|
+	\item \verb|\definecolor{lblue}{rgb}{0.13, 0.67, 0.8}|
+	\item \verb|\definecolor{bitter}{rgb}{1.0, 0.44, 0.37}|
+	\item \verb|\definecolor{bred}{rgb}{0.8, 0.25, 0.33}|
+	\end{footnotesize}
+		\end{itemize}
+	\end{column}
+	\end{columns}	
+	
+	
+	
+\end{frame}
+
+	%-------------------------------------------------
+	\section{Paragraph Formatting}
+	\begin{frame}[fragile]
+		\frametitle{New line and Paragraph breaks}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item  Start a new  line  in \LaTeX~with \verb|\\| or \verb|\newline|
+			\item  Start a new paragraph,leave one blank line in the source.
+			\item  if the manual break(\verb|\\|) needs extra vertical space, use \verb|\\[6pt]|
+			\item Use \verb|~| to prevent line breaks between words.
+		\end{itemize}
+	\end{frame}
+	\begin{frame}[fragile]{Spacing}
+		\begin{columns}
+	\begin{column}{0.3\textwidth}	
+	\color{blue}\rule{\linewidth}{2pt}
+	Fixed
+	\begin{itemize}
+	\item \verb|setspace| package
+		\item Entire document
+		\item[--] \verb|\singlespacing|
+		\item[--] \verb|\onehalfspacing|
+		\item[--] \verb|\doublespacing|
+		\item Certain part
+		\item \begin{verbatim}
+		\begin{spacing}
+			...
+		\end{spacing}
+		\end{verbatim}
+	\end{itemize}				 
+\end{column}			
+\begin{column}{0.3\textwidth}
+	\color{red}\rule{\linewidth}{2pt}
+		Vertical
+\begin{itemize}
+\item 	\verb|\vspace{Xpt}|
+\item \verb|\smallskip|
+\item \verb|\medskip|
+\item 	\verb|\bigskip|
+\item 	\verb|\vfill|
+\end{itemize}
+				
+			\end{column}
+\begin{column}{0.3\textwidth}
+\color{blue}\rule{\linewidth}{2pt}
+Horizontal 
+\begin{itemize}
+	\item \begin{verbatim}
+		\, 	\;
+	\end{verbatim}
+	\item \begin{verbatim}
+		\hspace{Xpt}
+	\end{verbatim}
+	\item \begin{verbatim}
+		\hfill
+	\end{verbatim}
+\end{itemize}				 
+			\end{column}
+			
+		\end{columns}	
+		
+		
+		
+	\end{frame}
+	\begin{frame}[fragile]{Paragraph Formatting}
+		
+		\begin{itemize}
+			
+			\item To remove indentation globally use \verb|\setlength{\parindent}{0pt}|
+			
+			\item To control space between paragraphs use \verb|\setlength{\parskip}{1em}|
+			
+			\item To end a paragraph explictly use \verb|\par|  command
+			
+			\item Text alignment:
+			\begin{itemize}
+				\item Center: \verb|\begin{center}......\end{center}|
+				\item  Right: 
+				\verb|\begin{flushright}...\end{flushright}|
+				\item  Left: \verb|\begin{flushleft}...	\end{flushleft}|
+			\end{itemize}
+			
+			\item Page breaking:
+			\begin{itemize}
+				\item \verb|\newpage|:start new page
+				\item \verb|\pagebreak|:suggest page break
+				\item \verb|\clearpage|:page break after floats
+			\end{itemize}
+			
+		\end{itemize}
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Page Layout}
+	\begin{frame}[fragile]\frametitle{Paper size}
+		
+		\begin{itemize}
+			\item A series: A0, A1, A2, A3, A4, 
+			\item B series: B0, B1, B2, B3, B4, 
+			\item \url{papersizes.org/a-paper-sizes.htm}
+			 
+		\end{itemize}
+		\verb|\usepackage[a4paper]{geometry}|
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Margins}
+		
+		\begin{itemize}
+			\item  left, right, top, bottom
+			\item \verb|\usepackage[margin=1.5in]{geometry}| 
+		\end{itemize}
+		\begin{center}
+			{\huge 	\faEdit}\\
+			
+			{\large Demo}
+		\end{center}
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Margins (Single Side \& double side)}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Different margins
+			 
+		\end{itemize}
+		\verb|\usepackage[top=1in,bottom=0.75in,left=1.25in, right=1.1in] {geometry}|
+		\pause
+		\begin{itemize}
+		\item Two sided document: Book, 2 sided article
+		\item \verb|\usepackage[inner=1.5in, outer=0.5in]{geometry}|
+			
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}[fragile]{Margins and Geometry}
+		
+		\begin{itemize}
+	\item \verb|\usepackage[a4paper,margin=1in]{geometry}|
+	\item Controls page margins easily.
+		\end{itemize}
+	
+		
+		
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\section{Headers and Footers}
+	\begin{frame}[fragile]\frametitle{Page Style}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item	Displays header and footer
+			\item Styles
+			\begin{itemize}
+				\item empty: No header no footer
+				\item plain: Footer contains the page number
+				\item headings: Header contains section name and page number
+			\end{itemize}
+			\item Entire Document\\
+			\verb|\pagestyle{<style>}|
+			\item Current Page
+			\verb|\thispagestyle{<style>}|
+		\end{itemize}
+		\begin{center}
+			{\huge 	\faEdit}\\
+			\smallskip
+			{\Large Demo}
+		\end{center}
+	\end{frame}
+	\begin{frame}[fragile]{Fancy Headers and Footers}
+		
+		\begin{verbatim}
+			\usepackage{fancyhdr}
+			
+			\pagestyle{fancy}
+		\end{verbatim}
+		
+		Can include
+		
+		\begin{itemize}
+			
+			\item Page number
+			
+			\item Chapter title
+			
+			\item Author
+			
+			\item Institution
+			
+		\end{itemize}
+		
+	\end{frame}
+	
+	\begin{frame}[fragile]\frametitle{Page Numbering Style}
+		%\framesubtitle{subtitle}
+		\begin{multicols}{2}
+			\begin{itemize}			
+			\item arabic: 1, 2, 3, ...
+			\item  roman: i, ii, iii, ...
+			\item  Roman: I, II, III, ..
+			\item  alph: a, b, c, ..
+			\item  Alph: A,B, C, ...
+			\item  \verb|\pagenumbering{<style>}|
+			
+		\end{itemize}
+	\end{multicols}
+	\begin{itemize}
+		\item  Reset page number:
+	\end{itemize}
+	\verb|\setcounter{page}{<Number>}|
+		\begin{center}
+		{\scalebox{4}[4]{\faPenSquare}}\\
+		{\Large  Demo!}
+		\end{center}
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Orientation}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Direction of the document
+			\begin{itemize}
+				\item Portrait (vertical)
+				\item 	Landscape (horizontal)
+			\end{itemize}
+			\item   landscape entire document
+		\end{itemize}
+		\verb|\usepackage[landscape]{geometry}|
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Specific part}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Package
+			\begin{itemize}
+				\item \verb|\usepackage{lscape}|-
+				Rotates content by 90 degrees
+				\item	\verb|\usepackage{pdflscape}|-Rotates page by 90 degrees
+			\end{itemize}
+			\item  
+			\begin{verbatim}
+				\begin{landscape}
+					contents
+				\end{landscape}
+			\end{verbatim}
+			\item  Note the difference
+		\end{itemize}
+		\begin{center}
+			{\huge\color{brown} 	\faEdit}\\
+			\medskip
+			{\Large \color{brown} Demo}
+		\end{center}
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Footnotes}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item More information about the content
+			\item Written at the bottom
+		\end{itemize}
+		\verb|\footnote{text to be displayed as footnote}|
+		\begin{center}
+			{\huge\color{brown} 	\faEdit}\\
+			\medskip
+			{\Large \color{brown} Demo}
+		\end{center}	
+		
+	\end{frame}
+	\begin{frame}\frametitle{Multi-Column Document}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item The default is one column document
+			\item 2 columns
+			\begin{itemize}
+				\item  Research papers
+				\item Books
+			\end{itemize}
+			\item Multi columns
+			\begin{itemize}
+				\item Magazines
+				\item Newspapers
+			\end{itemize}
+		\end{itemize}
+	\end{frame}	
+	
+	\begin{frame}[fragile] \frametitle{Two columns}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item \verb|\documentclass[twocolumn]{...}|
+		\end{itemize}
+		\begin{center}
+			{\huge\color{brown} 	\faEdit}\\
+			\medskip
+			{\Large \color{brown} Demo}
+		\end{center}
+	\end{frame}
+	
+	
+	
+	\begin{frame}[fragile]\frametitle{Multi-Column}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Package: \verb|\usepackage{multicol}|
+			\item  Use the following command based on the number 
+	
+			\begin{verbatim}
+				\begin{multicols}{<n>}
+					...
+				\end{multicols}
+			\end{verbatim}
+		\end{itemize}
+		\begin{center}
+			{\huge\color{brown} 	\faEdit}\\
+			\medskip
+			{\Large \color{brown} Demo}
+		\end{center}
+	\end{frame}
+	
+	\begin{frame}[fragile]\frametitle{Formatting Multicolumns}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Column Spacing
+			\begin{itemize}
+				\item  Spacing between the columns
+				\item \verb|\setlength{\columnsep}{<X>pt}|
+			\end{itemize}
+			\item  Column Separator
+			\begin{itemize}
+				\item  Dividing columns with a line
+				\item 	 \verb|\setlength{\columnseprule}{<X>pt }|
+			\end{itemize}
+			\item  Column Break
+			\begin{itemize}
+				\item  Force text into next column
+				\item 	 \verb|\columnbreak|
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	\begin{frame}[fragile]{Reserved Characters}
+		
+		Characters requiring escaping:
+		
+		\begin{verbatim}
+			# $ % & _ { } ~ ^
+		\end{verbatim}
+		
+		Example: \verb|50\%| gives 50\%
+		
+		
+		
+	\end{frame}
+		\section{Lists}
+	
+	\begin{frame}[fragile]{Itemized Lists}
+		\begin{columns}
+			\begin{column}{0.45\textwidth}
+				\color{red}\rule{\linewidth}{2pt}
+				\begin{verbatim}
+					\begin{itemize}
+						
+						\item First
+						
+						\item Second
+						
+						\item  Third
+						
+					\end{itemize}
+				\end{verbatim}
+			\end{column}
+			\begin{column}{0.45\textwidth}
+				\color{blue}\rule{\linewidth}{2pt}
+				\begin{block}{Bulleted Lists}
+					To prepare documents in \LaTeX,we need 3 things
+					\begin{itemize}					
+						\item \LaTeX~ distribution				
+						\item \LaTeX~ editor
+						\item  Pdf reader
+						
+					\end{itemize}
+				\end{block}
+				
+				
+			\end{column}
+		\end{columns}	
+		
+		
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\begin{frame}[fragile]{Numbered Lists}
+		\begin{columns}
+			\begin{column}{0.45\textwidth}
+				\color{red}\rule{\linewidth}{2pt}
+				\begin{verbatim}
+					\begin{enumerate}
+						
+						\item Step 1
+						
+						\item Step 2
+						
+						\item Step 3					
+						
+					\end{enumerate}
+				\end{verbatim}
+			\end{column}
+			\begin{column}{0.45\textwidth}
+				\color{blue}\rule{\linewidth}{2pt}
+				\begin{block}{Numbered Lists}
+					We must follow the following procedures
+					\begin{enumerate}
+						
+						\item Step 1
+						
+						\item Step 2
+						\item Step 3
+					\end{enumerate}
+					
+				\end{block}
+			\end{column}
+		\end{columns}	
+		
+		
+	\end{frame}
+	
+	%-------------------------------------------------
+	\begin{frame}[fragile]{Description}
+		
+		\begin{verbatim}
+			\begin{description}
+				\item[\LaTeX:] Document markup language based on \TeX
+				\item[tikz:] Extremely capable graphics language for drawing with \TeX
+				\item[PDF:] Portable document format
+				\item[Compiler:] Software that processes LaTeX code
+				\item[Typography:] The art of arranging type
+			\end{description}
+		\end{verbatim}
+		\footnote{Description is used for definitions,glossaries,option lists}		
+	\end{frame}
+	\begin{frame}
+		\frametitle{Cont...}
+		%\framesubtitle{subtitle}
+		\begin{description}
+	\item[\LaTeX] Document markup language based on \TeX
+	\item[tikz] Extremely capable graphics language for drawing with \TeX
+	\item[PDF] Portable document format
+	\item[Compiler] Software that processes LaTeX code
+	\item[Typography] The art of arranging type
+		\end{description}
+	\end{frame}
+	\begin{frame}[fragile]
+		\frametitle{Change a Specific List }
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item To change the symbol for an entire list block, load the standard \texttt{enumitem} package in your document preamble. 
+			\item You can then pass the label parameter directly to the environment.
+			\item \verb|label={$\diamond$}, label={$\cdot$}, or label={$\blacksquare$}|
+			\item \verb|\arabic{1,2},\roman{i,ii},\Roman{I,II},Alph{A,B},\alph{a,b}|
+		\end{itemize}
+\begin{verbatim}
+	\begin{itemize}[label={--}]
+		\item First item with a dash
+		\item Second item with a dash
+	\end{itemize}
+\end{verbatim}
+	\end{frame}
+	\section{Reading error messages}	
+	\begin{frame}[fragile]\frametitle{Overview}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			
+			\item Building \verb|.tex| file
+			\item Displays error message if any issue
+			\item  Missing or mismatch in curly brace
+			\item Environment not ended
+			\item Package not included,
+			\item  Style file not found
+			
+		\end{itemize}
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Structure of error message}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Structure
+			\begin{verbatim}
+				! <Error message>
+				l.<Line number>
+			\end{verbatim}
+		\end{itemize}
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Undefined control sequence}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Chapter in an article
+			\begin{verbatim}
+				\documentclass{article}
+				\begin{document}
+					\chapter{title}
+				\end{verbatim}
+				\item Error Message
+				\verb|Undefined control sequence. \chapter|
+			\end{itemize}
+		\end{frame}
+		\begin{frame}[fragile]\frametitle{Package not included}
+			%\framesubtitle{subtitle}
+			\begin{itemize}
+				\item lscape package not written
+				\begin{verbatim}
+					\begin{landscape}
+						...
+					\end{landscape}
+				\end{verbatim}
+				\item  Error Message
+				\begin{verbatim}
+					! LaTeX Error: Environment landscape undefined.
+					...			
+				\end{verbatim}
+			\end{itemize}
+		\end{frame}
+		
+		\begin{frame}[fragile]\frametitle{Style file not found}
+			%\framesubtitle{subtitle}
+			\begin{itemize}
+				\item \LaTeX
+				\begin{verbatim}
+					\usepackage{lscapes} instead of \usepackage{lscape}
+				\end{verbatim}
+				\item Error Message
+				\begin{verbatim}
+					! LaTeX Error: File 'lscapes.sty' not found.
+					...
+				\end{verbatim}
+			\end{itemize}
+		\end{frame}
+		
+		\begin{frame}[fragile]\frametitle{Missing or Mismatch in curly braces}
+			%\framesubtitle{subtitle}
+			\begin{itemize}
+				\item \LaTeX
+				\begin{verbatim}
+					\begin{landscape
+						hello
+					\end{landscape}
+				\end{verbatim}
+				\item Error Message
+				\begin{verbatim}
+					Runaway argument?
+					{landscape
+						! Paragraph ended before \begin was complete.
+					\end{verbatim}
+				\end{itemize}
+			\end{frame}
+			
+\begin{frame}[fragile]\frametitle{Environment not ended or mismatch}
+				%\framesubtitle{subtitle}
+				\begin{itemize}
+					\item \LaTeX
+\begin{verbatim}
+\begin{landscape}
+The document quality of \LaTeX\, is unparalleled 
+and superior than its competitors.
+\end{multicols}
+\end{verbatim}
+\item  Error Message
+\verb|\begin{landscape} on input line 6 ended by \end{multicols}|
+\end{itemize}
+\end{frame}
+\section{Hands-on Activity}
+	
+	\begin{frame}{Practical Exercise}
+		
+		Prepare a four-page document containing:
+		
+		\begin{itemize}
+			
+			\item Title, Author and date			
+			\item Abstract
+			\item  Table of contents
+			\item Chapters,Sections and  Subsections			
+			\item Bullet list, Numbered list and description			
+			\item Formatted text			
+			\item Customized page margins			
+			\item Two types of  page numbering styles(roman and arabic)
+			\item Footnotes and fancy headers and footers
+			
+		\end{itemize}
+		
+	\end{frame}
+	
+
+\begin{frame}[c]
+	\transdissolve
+	\begin{center}
+		
+		{\huge  \color{blue} \textbf{Thank You!}}\\
+		
+		\bigskip 
+		
+		\scalebox{7}{\textcolor{blue}{\faQuestionCircle}}
+	\end{center}
+	
+	
+\end{frame}
+	
+\end{document}

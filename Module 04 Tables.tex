@@ -1,0 +1,465 @@
+\documentclass[12pt,aspectratio=169,t]{beamer}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{pifont}
+\apptocmd{\frame}{}{\justifying}{}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+%================================================
+% HYPERLINK SETTINGS
+%================================================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue
+}
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\usefonttheme{serif}
+
+%------------------------------------------------
+% Colors
+%------------------------------------------------
+\definecolor{DeepNavy}{RGB}{10,34,64}
+\definecolor{AccentCoral}{RGB}{235,104,76}
+\definecolor{DBUBlue}{RGB}{25,75,135}
+\definecolor{DBUPurple}{RGB}{110,70,145}
+\definecolor{customcolor}{rgb}{0.16, 0.43, 0.75}
+\definecolor{cyanp}{rgb}{0.0, 0.72, 0.92}
+\definecolor{blush}{rgb}{0.87, 0.36, 0.51}
+\definecolor{mygreen}{rgb}{0.125,0.5,0.25}
+\setbeamercolor{frametitle}{bg=DBUBlue, fg=white}
+\setbeamercolor{title}{bg=DBUBlue,fg=white}
+\setbeamercolor{block title}{bg=DBUBlue, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+\setbeamercolor{alerted text}{fg=purple}
+\setbeamercolor{author in head/foot}{fg=white, bg=customcolor}
+\setbeamercolor{title in head/foot}{fg=black, bg=gray!30}
+\setbeamercolor{date in head/foot}{fg=white, bg=black}
+
+\newtcolorbox{dbuinfo}[1][Info]{
+	colback=blue!5!white, colframe=blue!75!black,
+	title=#1, fonttitle=\bfseries, arc=2mm
+}
+\newtcolorbox{dbugoal}[1][Goal]{
+	colback=purple!5!white, colframe=purple!75!white,
+	title=\textbf{\large #1}, arc=2mm
+}
+
+\title[Tables \& Modular Docs]{Module Four\\Table Design, Captioning \& Modular Document Structure}
+\author[Yimam~A., Halid~A. and Gizachew~K.]{%
+	Yimam~Alemu (MSc)\inst{1} \and 
+	Halid~Awell (MSc)\inst{1} \and 
+	Gizachew~Kifelew (PhD cand.)\inst{2}%
+}
+
+\institute[DBU]{
+	\inst{1} Department of Electrical and Computer Engineering, Debre Berhan University \and
+	\inst{2} Department of Mathematics, Debre Berhan University
+}
+\begin{document}
+	
+	\begin{frame}
+		\titlepage
+		\begin{center}
+			{\small Research and Technology Transfer Vice president office\\
+				Research Publication, Ethics and Extension Directorate}
+		\end{center}
+	\end{frame}
+	
+	\begin{frame}{Module Overview}
+		\tableofcontents
+	\end{frame}
+	\section{Tables}
+	
+	%------------------------------------------------
+	\begin{frame}{Why Use Tables?}
+		
+		Tables are useful for presenting structured information.
+		
+		\begin{block}{Typical Applications}
+			\begin{itemize}
+				\item Experimental results
+				\item Student assessment results
+				\item Comparison of methods
+				\item Equipment specifications
+				\item Statistical results
+				\item Research findings
+				\item Accreditation data
+			\end{itemize}
+		\end{block}
+		
+		\begin{alertblock}{Good Practice}
+			A professional table should be clear, readable and consistently formatted.
+		\end{alertblock}
+		
+	\end{frame}
+	\begin{frame}
+		\frametitle{Essential Packages for Professional Tables}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+\item To prepare clean,publication quality tables in latex use \texttt{booktabs},\texttt{tabularx},
+\texttt{multirow} and \texttt{siunitx} packages.
+		\end{itemize}
+	\end{frame}
+	%------------------------------------------------
+	\begin{frame}[fragile]{Basic Table Structure}
+		
+		The simplest table can be created using the
+		\texttt{tabular} environment.
+		
+		\begin{exampleblock}{LaTeX Code}
+			\begin{verbatim}
+				\begin{tabular}{lcr}
+					Name & Age & Score \\
+					Abebe & 23 & 85 \\
+					Kebede & 24 & 91 \\
+					Almaz & 22 & 88
+				\end{tabular}
+			\end{verbatim}
+		\end{exampleblock}
+		
+		Column alignment:
+		
+		\begin{itemize}
+			\item \texttt{l} -- left aligned
+			\item \texttt{c} -- centered
+			\item \texttt{r} -- right aligned
+		\end{itemize}
+		
+	\end{frame}
+		\begin{frame}{Basic Tabular}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{tabular}   & Tabular     & Basic table environment & \textit{rows separated by } \texttt{\textbackslash\textbackslash} \\
+				\texttt{l}         & Left        & Left-aligned column     & \texttt{\{lcr\}} \\
+				\texttt{c}         & Center      & Center-aligned column   & \texttt{\{lcr\}} \\
+				\texttt{r}         & Right       & Right-aligned column    & \texttt{\{lcr\}} \\
+				\texttt{\&}        & Ampersand   & Column separator        & \texttt{A \& B} \\
+				\texttt{\textbackslash\textbackslash} & Row break & End of row              & \texttt{row1 \textbackslash\textbackslash} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	%------------------------------------------------
+	\begin{frame}[fragile]{Rows and Columns}
+		
+		In a LaTeX table:
+		
+		\begin{itemize}
+			\item \texttt{\&} separates columns.
+			\item \texttt{\textbackslash\textbackslash} ends a row.
+		\end{itemize}
+		
+		\begin{exampleblock}{Example}
+			\begin{verbatim}
+				\begin{tabular}{lcc}
+					Student & Midterm & Final \\
+					Abebe   & 78      & 85    \\
+					Kebede  & 82      & 91    \\
+					Almaz   & 75      & 88
+				\end{tabular}
+			\end{verbatim}
+		\end{exampleblock}
+		
+	\end{frame}
+		\begin{frame}{Borders and Rules}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{|}      & Vertical rule & Column border & \texttt{\{|l|c|r|\}} \\
+				\texttt{\textbackslash hline} & Horizontal rule & Full-width line & between rows \\
+				\texttt{\textbackslash cline\{i-j\}} & Partial rule & Under specific columns & \texttt{\textbackslash cline\{2-3\}} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		\begin{alertblock}{Note}
+			Manual rules look dated. Prefer \texttt{booktabs} for professional output.
+		\end{alertblock}
+	\end{frame}
+	%------------------------------------------------
+	\begin{frame}[fragile]{Professional Tables with \texttt{booktabs}}
+		
+		The \texttt{booktabs} package provides professional-looking
+		horizontal rules.
+		
+		\begin{verbatim}
+			\usepackage{booktabs}
+		\end{verbatim}
+		
+		Important commands:
+		
+		\begin{itemize}
+			\item \texttt{\textbackslash toprule}
+			\item \texttt{\textbackslash midrule}
+			\item \texttt{\textbackslash bottomrule}
+		\end{itemize}
+		
+		\begin{exampleblock}{Example}
+			\begin{verbatim}
+				\begin{tabular}{lcc}
+					\toprule
+					Student & Midterm & Final \\
+					\midrule
+					Abebe   & 78 & 85 \\
+					Kebede  & 82 & 91 \\
+					Almaz   & 75 & 88 \\
+					\bottomrule
+				\end{tabular}
+			\end{verbatim}
+		\end{exampleblock}
+		
+	\end{frame}
+	
+\begin{frame}{Cont...}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash toprule}    & Top rule    & Thick rule above header & \\
+				\texttt{\textbackslash midrule}    & Mid rule    & Rule after header       & \\
+				\texttt{\textbackslash bottomrule} & Bottom rule & Thick rule at end       & \\
+				\texttt{\textbackslash cmidrule}   & Partial rule & Rule for some columns  & \texttt{\{2-3\}} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		\begin{alertblock}{Rule}
+			Never use \texttt{\textbackslash hline} with \texttt{booktabs}. Use \texttt{\textbackslash midrule} instead.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Professional Table Example}
+		
+		\centering
+		
+		\begin{tabular}{lccc}
+			\toprule
+			Method & Accuracy & Time (s) & Error \\
+			\midrule
+			Method A & 92.5\% & 15.2 & 0.075 \\
+			Method B & 95.1\% & 18.7 & 0.049 \\
+			Method C & 93.8\% & 12.4 & 0.062 \\
+			\bottomrule
+		\end{tabular}
+		
+		\vspace{0.5cm}
+		
+		\begin{block}{Good Practice}
+			Avoid unnecessary vertical lines in academic tables.
+		\end{block}
+		
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}[fragile]{Numbered Tables}
+	\begin{exampleblock}{LaTeX Code}
+			\begin{verbatim}
+				\begin{table}[htbp]
+					\centering					
+					\caption{Student Performance}
+					\label{tab:performance}			
+					\begin{tabular}{lcc}
+						\toprule
+						Student & Midterm & Final \\
+						\midrule
+						Abebe  & 78 & 85 \\
+						Kebede & 82 & 91 \\
+						Almaz  & 75 & 88 \\
+						\bottomrule
+					\end{tabular}
+					
+				\end{table}
+			\end{verbatim}
+		\end{exampleblock}
+		
+		The table number is generated automatically.
+		
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}{Table Placement}
+		
+		The \texttt{table} environment is a floating environment.
+		
+		Common placement options:
+		
+		\begin{description}
+			\item[\texttt{h}] Approximately here
+			\item[\texttt{t}] Top of page
+			\item[\texttt{b}] Bottom of page
+			\item[\texttt{p}] Float page
+			\item[\texttt{!}] Stronger placement preference
+		\end{description}
+		
+		Example:
+		
+		\begin{center}
+			\texttt{\textbackslash begin\{table\}[htbp]}
+		\end{center}
+		
+	\end{frame}
+
+	
+
+	
+
+	
+
+	
+	\begin{frame}{Merging Cells}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash multicolumn\{n\}\{c\}\{\}} & Multicolumn & Merge cells horizontally & \texttt{\{3\}\{c\}\{Title\}} \\
+				\texttt{\textbackslash multirow\{n\}\{*\}}        & Multirow    & Merge cells vertically   & \texttt{\{2\}\{*\}\{X\}} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		\begin{alertblock}{Note}
+			\texttt{\textbackslash multirow} requires \texttt{\textbackslash usepackage\{multirow\}}.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}{Wide Tables with \texttt{tabularx}}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{tabularx}   & Tabularx      & Auto-fit table to width & \texttt{\{\textbackslash textwidth\}\{lXr\}} \\
+				\texttt{X}          & X column      & Auto-wrapped column     & \textit{wraps text to fit} \\
+				\texttt{\textbackslash textwidth} & Text width & Width of text area & \textit{page width minus margins} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	\begin{frame}{Long Tables with \texttt{longtable}}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{longtable}   & Long table   & Spans multiple pages & \\
+				\texttt{\textbackslash endfirsthead} & First head   & Header on first page & \\
+				\texttt{\textbackslash endhead}      & Repeat head  & Header on every page & \\
+				\texttt{\textbackslash endfoot}      & Footer       & Footer on every page & \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	
+	%================================================
+	\section{Table Captions and Cross-Referencing}
+	%================================================
+	
+	\begin{frame}{Captions and Labels}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{table}                     & Table float & Float environment for tables & \\
+				\texttt{\textbackslash caption\{\}} & Caption     & Adds caption below table     & \texttt{\{Student scores\}} \\
+				\texttt{\textbackslash label\{\}}   & Label       & Names the table for reference & \texttt{\{tab:scores\}} \\
+				\texttt{\textbackslash ref\{\}}     & Ref         & Refers to the table number   & \texttt{See Table\textasciitilde\textbackslash ref\{tab:scores\}} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		\begin{alertblock}{Best Practice}
+			Always \texttt{\textbackslash label} \alert{after} \texttt{\textbackslash caption}, and reference with \texttt{\textbackslash ref}.
+		\end{alertblock}
+	\end{frame}
+	
+	%================================================
+	\section{Modular Document Structure}
+	%================================================
+	
+	\begin{frame}{Splitting Documents}
+		\begin{table}
+			\centering
+			\begin{tabular}{@{}clll@{}}
+				\toprule
+				\textbf{Symbol} & \textbf{Name} & \textbf{Meaning} & \textbf{Example} \\
+				\midrule
+				\texttt{\textbackslash input\{\}}   & Input   & Inserts file as if typed & \texttt{\textbackslash input\{ch1\}} \\
+				\texttt{\textbackslash include\{\}} & Include & Inserts file + page break & \texttt{\textbackslash include\{ch1\}} \\
+				\texttt{\textbackslash includeonly} & Filter  & Compile only selected files & \texttt{\{ch1,ch2\}} \\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		\begin{alertblock}{Rule}
+			\texttt{\textbackslash input} for preamble and short pieces.
+			\texttt{\textbackslash include} for chapters and sections.
+		\end{alertblock}
+	\end{frame}
+	
+	\begin{frame}[fragile]{Best Practices for Large Projects}
+		\begin{dbugoal}[Recommended Folder Structure]
+			\begin{verbatim}
+				project/
+				|-- main.tex
+				|-- preamble.tex
+				|-- references.bib
+				|-- chapters/
+				|   |-- ch1.tex
+				|   |-- ch2.tex
+				|   `-- ch3.tex
+				`-- figures/
+				`-- plot.pdf
+			\end{verbatim}
+		\end{dbugoal}
+		\begin{itemize}
+			\item One file per chapter
+			\item Shared preamble loaded via \texttt{\textbackslash input}
+			\item Shared bibliography and figures folders
+		\end{itemize}
+	\end{frame}
+	
+	%================================================
+	\section{Practice}
+	%================================================
+	
+	\begin{frame}{Hands-On Exercises}
+		\begin{dbugoal}[Try These!]
+			\begin{itemize}
+				\item[\ding{43}] Build a 3-column table with \texttt{booktabs}.
+				\item[\ding{43}] Add a caption and reference it with \texttt{\textbackslash ref}.
+				\item[\ding{43}] Merge two header cells with \texttt{\textbackslash multicolumn}.
+				\item[\ding{43}] Create a \texttt{tabularx} table that fits \texttt{\textbackslash textwidth}.
+				\item[\ding{43}] Split a report into \texttt{main.tex} + \texttt{ch1.tex}.
+			\end{itemize}
+		\end{dbugoal}
+	\end{frame}
+	
+	\begin{frame}[c]
+		\begin{center}
+			{\huge \color{black} \textbf{Thank You!}}
+		\end{center}
+	\end{frame}
+	
+\end{document}

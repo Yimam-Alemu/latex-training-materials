@@ -1,0 +1,1259 @@
+\documentclass[11pt,aspectratio=169,t]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{verbatim}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\graphicspath{{timages/}} 
+\usepackage{pdfpages}
+% Packages
+%------------------------------------------------
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{
+	arrows.meta,
+	positioning,
+	shapes.geometric,
+	shadows.blur
+}
+
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fontawesome5}
+\usepackage{ragged2e}
+\usepackage{smartdiagram}
+\usepackage{hyperref}
+\usepackage[none]{hyphenat}
+\sloppy 
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=1000
+\hypersetup{
+	colorlinks=true,       % True enables colored text instead of boxes
+	linkcolor=purple,      % Color for internal links (sections, equations)
+	citecolor=purple,      % Color for citations
+	urlcolor=purple        % Color for external URLs
+}
+\lstset{
+	language=[LaTeX]TeX,
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{DBUBlue}\bfseries,
+	commentstyle=\color{DBUGreen},
+	stringstyle=\color{DBUPurple},
+	frame=single,
+	breaklines=true,
+	columns=fullflexible,
+	showstringspaces=false
+}
+
+\usetheme{Madrid}
+
+
+%\usecolortheme{default}
+\usecolortheme{beaver} 
+%\usecolortheme{crane}
+\usefonttheme{serif}
+% 1. Define custom colors using the xcolor package syntax
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{DeepNavy}{RGB}{10, 34, 64}
+\definecolor{LightIce}{RGB}{240, 244, 248}
+\definecolor{AccentCoral}{RGB}{235, 104, 76}
+\definecolor{carmine}{rgb}{0.59, 0.0, 0.09}
+\definecolor{customcolor}{rgb}{0.16, 0.43, 0.75}
+\definecolor{DBUBlue}{RGB}{25,75,135}
+\definecolor{DBUGreen}{RGB}{35,130,85}
+\definecolor{DBUPurple}{RGB}{110,70,145}
+\definecolor{DBUOrange}{RGB}{220,125,35}
+\definecolor{DarkGray}{RGB}{55,55,55}
+\definecolor{ubcgrey}{rgb}{0.3686,0.5255,0.6235}
+\definecolor{ubcblue}{rgb}{0.04706,0.13725,0.26667}
+
+
+% 2. Apply colors to specific Beamer elements
+% Change global structure (bullet points, enumeration numbers, etc.)
+%\setbeamercolor{structure}{fg=carmine}
+\setbeamercolor{titlelike}{parent=structure,bg=DeepNavy, fg=white}
+% Change the slide header (frame title) background and text
+\setbeamercolor{frametitle}{bg=DeepNavy, fg=white}
+
+% Change the main presentation background canvas
+\setbeamercolor{background canvas}{bg=white}
+
+% Change standard text color
+\setbeamercolor{normal text}{fg=DeepNavy}
+
+% Change block element colors (headers and body background)
+\setbeamercolor{block title}{bg=DeepNavy, fg=white}
+\setbeamercolor{block body}{bg=white, fg=black}
+
+% Change alert text color
+\setbeamercolor{alerted text}{fg=AccentCoral}
+\setbeamercolor{author in head/foot}{fg=white, bg=customcolor}
+\setbeamercolor{title in head/foot}{fg=black, bg=gray!30}
+\setbeamercolor{date in head/foot}{fg=white, bg=black}
+\title[Introduction to \LaTeX~Basics]{Introduction to \LaTeX~Basics}
+
+%\subtitle{Day One: Introduction to LaTeX}
+\author[Yimam~A., Halid~A.\& Gizachew K.]{Yimam~Alemu(MSc)\inst{1} \and Halid Awell(MSc)\inst{1} \and Gizachew Kifelew \inst{2} }
+\institute[DBU]{
+	\inst{1} Department of Electrical and Computer Engineering, Debre Berhan University \\
+	\inst{2} Department of Mathematics,Debre Berhan University
+}
+%\date{\today}
+\date{\today}
+
+\begin{document}
+	
+	%------------------------------------------------
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}{Module Overview}
+		\tableofcontents
+	\end{frame}
+	
+	\section{Learning Outcomes}
+
+\begin{frame}{Learning Outcomes}
+	At the end of this module, participants will be able to:
+	
+	\begin{itemize}
+		\item Explain what \LaTeX{} is.
+		\item Describe the advantages of \LaTeX{} over Microsoft Word.
+		\item Identify the components of the \TeX{} ecosystem.
+		\item Install the required software.
+		\item Create and compile a simple document.
+		\item Recognize common compilation errors.
+	\end{itemize}
+	
+\end{frame}
+	%------------------------------------------------
+	\section{What is LaTeX?}
+	
+	\begin{frame}{What is \LaTeX?}
+		
+		\begin{block}{Definition}
+		\begin{itemize}
+			\item It is pronounced as 'lay-tech' or 'lah-tech'
+			\item 	\LaTeX{} is a document preparation system used to produce high-quality scientific, technical, and	academic documents.
+		\end{itemize}
+		\end{block}		
+		\vspace{0.1cm}				
+		\begin{columns}
+			
+			\column{0.48\textwidth}
+			
+			\textbf{\LaTeX{} is especially useful for:}
+			
+			\begin{itemize}
+				\item Research papers
+				\item Theses and dissertations
+				\item Research proposals
+				\item Technical reports
+				\item Books and lecture notes
+			\end{itemize}
+			
+			\column{0.48\textwidth}
+			
+			\begin{itemize}
+				\item Mathematical documents
+				\item Laboratory manuals
+				\item Examination papers
+				\item Academic CVs
+				\item Presentations
+			\end{itemize}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%------------------------------------------------
+	\begin{frame}{Brief History}
+		
+		\begin{itemize}
+			
+			\item Donald Knuth developed \TeX{} (1978).
+			
+			\item Leslie Lamport created \LaTeX{} (1985).
+			
+			\item Today it is the worldwide standard for scientific publishing.
+			
+			\item Used by universities, publishers, and research institutions.
+			
+		\end{itemize}
+		
+	\end{frame}
+		%------------------------------------------------
+	\begin{frame}{LaTeX vs Microsoft Word}
+		
+		\small
+		\begin{table}
+			\centering	
+			\begin{tabular}{p{7cm}p{7cm}}
+				
+				\toprule
+				\textbf{\LaTeX} & \textbf{Word}\\
+				\midrule
+				WYSIWYM (code-based)&	Minimal (WYSIWYG)\\
+				Content-focused & Formatting-focused\\
+				
+				Automatic numbering & Manual adjustments\\
+				
+				Excellent mathematics & Limited mathematics\\
+				Powerful Bibliography management &		Limited, need add-ons (Zotero,Mendeley )\\
+				
+				Large documents & Better for short documents\\
+				
+				Version control friendly & Difficult collaboration\\
+				
+				Publisher templates & Limited templates\\
+				
+				\bottomrule
+				
+			\end{tabular}
+		\end{table}
+	\end{frame}
+	\begin{frame}{\LaTeX{} Is Different from a Word Processor}
+		
+		\begin{columns}
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{Traditional Word Processor}
+				\begin{itemize}
+					\item Type and format visually
+					\item Formatting is often manual
+					\item Direct manipulation of pages
+					\item Formatting can become complex
+				\end{itemize}
+			\end{block}
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{\LaTeX}
+				\begin{itemize}
+					\item Write structured source code
+					\item Formatting is rule-based
+					\item Compiler creates the final document
+					\item Excellent for large documents
+				\end{itemize}
+			\end{block}
+			
+		\end{columns}
+		
+		\vspace{0.4cm}
+		
+		\begin{center}
+			\large
+			\textbf{Content + Structure + Commands $\rightarrow$ Professional Document}
+		\end{center}
+		
+	\end{frame}
+	%------------------------------------------------
+	\section{Why Use LaTeX?}
+	
+	%========================================================
+% WHY LATEX
+%========================================================
+
+\begin{frame}{Why Use \LaTeX?}
+	
+	\begin{columns}[T]
+		
+		\column{0.48\textwidth}
+		
+		\begin{block}{Academic Benefits}
+			\begin{itemize}
+				\item Professional typography
+				\item Excellent mathematical typesetting
+				\item Automatic numbering
+				\item Cross-referencing
+				\item Bibliography management
+				\item Consistent formatting
+			\end{itemize}
+		\end{block}
+		
+		\column{0.48\textwidth}
+		
+		\begin{block}{Productivity Benefits}
+			\begin{itemize}
+				\item Reusable templates
+				\item Handles large documents
+				\item Easy document organization
+				\item Separation of content and formatting
+				\item Automation
+				\item Extensive package ecosystem
+			\end{itemize}
+		\end{block}
+		
+	\end{columns}
+	
+\end{frame}
+	
+
+	\begin{frame}
+		\frametitle{Benefits of using \LaTeX}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+			\item Using a template allows you to focus on content and not the formatting /layout
+			\item  Can create very complex documents
+			\item  Can produce style/typesetting of a document easily again
+			\item  Can easily change the typesetting of an entire document 
+			\item Can add languages with other alphabets or mathematical notation easily
+			\item  If you know latex you can collaborate with others who use it
+		\end{itemize}
+	\end{frame}
+	%------------------------------------------------
+	\section{The TeX Ecosystem}
+	
+	\begin{frame}{Core Components}
+		\begin{itemize}
+			\item TeX:The underlying typesetting engine
+			\item 		LaTeX:User-friendly macros built on TeX
+			\item 		Packages:Extensions for additional features
+			\item 		Classes:Document templates (article, book, etc.)
+		\end{itemize}
+		Popular Distributions
+		\begin{itemize}
+			\item 		MiKTeX: Popular on Windows
+			\item TeX Live: Comprehensive, cross-platform			
+			\item 		MacTeX: TeX Live for macOS
+			\item 		Online: overleaf
+		\end{itemize}
+		
+	\end{frame}
+		%========================================================
+	% ACADEMIC APPLICATIONS
+	%========================================================
+	
+	\begin{frame}{Applications of \LaTeX{} in University Work}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				box/.style={
+					draw,
+					rounded corners=8pt,
+					minimum width=3.2cm,
+					minimum height=1cm,
+					align=center,
+					font=\small\bfseries
+				}
+				]
+				
+				\node[box,fill=DBUBlue!15]
+				at (0,2) {Research Papers};
+				
+				\node[box,fill=DBUGreen!15]
+				at (4.2,2) {Theses};
+				
+				\node[box,fill=DBUPurple!15]
+				at (8.4,2) {Research Proposals};
+				
+				\node[box,fill=DBUOrange!15]
+				at (0,0) {Lecture Notes};
+				
+				\node[box,fill=DBUBlue!15]
+				at (4.2,0) {Technical Reports};
+				
+				\node[box,fill=DBUGreen!15]
+				at (8.4,0) {Presentations};
+				
+				\node[box,fill=DBUPurple!15]
+				at (2.1,-2) {Examinations};
+				
+				\node[box,fill=DBUOrange!15]
+				at (6.3,-2) {Academic CVs};
+				\node[box,fill=DBUGreen!15]
+			at (8.4,0) {Letters};	
+			\end{tikzpicture}
+			
+		\end{center}
+		
+	\end{frame}
+	
+	%========================================================
+	% DOCUMENT ECOSYSTEM
+	%========================================================
+	
+	\begin{frame}{The \LaTeX{} Document Ecosystem}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				node distance=1.0cm,
+				box/.style={
+					draw,
+					rounded corners=8pt,
+					minimum width=3.1cm,
+					minimum height=1cm,
+					align=center,
+					font=\small\bfseries
+				},
+				arrow/.style={
+					-{Stealth[length=3mm]},
+					thick
+				}
+				]
+				
+				\node[box,fill=DBUBlue!15]
+				(editor) {Editor\\
+					TeXstudio};
+				
+				\node[box,fill=DBUGreen!15,right=of editor]
+				(source) {Source File\\
+					\texttt{document.tex}};
+				
+				\node[box,fill=DBUPurple!15,right=of source]
+				(compiler) {Compiler\\
+					MiKTeX};
+				
+				\node[box,fill=DBUOrange!15,right=of compiler]
+				(pdf) {Output\\
+					\texttt{document.pdf}};
+				
+				\draw[arrow] (editor) -- (source);
+				\draw[arrow] (source) -- (compiler);
+				\draw[arrow] (compiler) -- (pdf);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+		\vspace{0.5cm}
+		
+		\begin{block}{Key Components}
+			Editor $\rightarrow$ Source $\rightarrow$ Compiler $\rightarrow$ PDF
+		\end{block}
+		
+	\end{frame}
+	
+	
+	
+		\begin{frame}{Required Software}
+		
+		\begin{block}{TeX Distribution}
+			The set of programs that make it possible to compile TeX and \LaTeX~ document  	
+			\begin{itemize}
+				\item MiKTeX,TeX Live
+			\end{itemize}
+			
+		\end{block}
+		
+		\begin{block}{Editors}
+			
+			\begin{itemize}
+				\item TeXstudio,TeXmaker,Visual Studio Code(offline)
+				\item Overleaf (Online)
+			\end{itemize}
+			
+		\end{block}
+		\begin{block}{PDF reader}
+			
+			\begin{itemize}
+				\item SumatraPDF,Foxit,Adobe,Nitro
+			\end{itemize}
+			
+		\end{block}	
+	\end{frame}
+	
+	%------------------------------------------------
+	\section{\LaTeX \, Installation on windows }
+	\begin{frame}
+		\frametitle{\LaTeX~ distribution}
+		%\framesubtitle{subtitle}
+		
+		{\textcolor{ubcblue}{\Large \faWindows}} \, Windows: 
+		\begin{itemize}
+			\item \url{https://miktex.org/download} or \url{https://tug.org/texlive}
+		\end{itemize}
+		{\Large \faApple}\,  Mac OS  : 
+		\begin{itemize}
+			\item \url{https://tug.org/mactex}
+		\end{itemize}
+		{\textcolor{ubcblue}{\Large \faLinux}}\, Linux  
+		\begin{itemize}
+			\item \url{https://tug.org/texlive}
+		\end{itemize}
+		
+	\end{frame}	
+	\begin{frame}
+		\frametitle{\LaTeX \,Editors(offline)}
+		\transboxin
+		\begin{itemize}
+			\item \textcolor{blue}{TeXstudio: } \, \url{https://www.texstudio.org}
+			\item  TeXmaker: \url{https://www.xm1math.net/texmaker/download.html}
+			\item Visual Studio Code: \url{https://code.visualstudio.com}
+			\item TeXworks:
+			\url{https://tug.org/texworks/}
+			
+		\end{itemize}
+		\begin{block}{Recommended Installation Procedures on windows}
+			\begin{enumerate}
+				\item Install \LaTeX~distribution (MikTeX)
+				\item Install \LaTeX~editor(TeXstudio)
+			\end{enumerate}
+		\end{block}
+	\end{frame}	
+	
+	
+	
+	\begin{frame}
+		\frametitle{Web based Editors(Online)}
+		\transboxin
+		\begin{itemize}
+			\item Overleaf(
+			\url{https://www.overleaf.com/})
+			\item  Papeeria
+			(\url{https://papeeria.com/})
+			\item  CoCalc:\url{https://cocalc.com/features/latex-editor}
+			\item  LaTeXBase
+			(\url{https://latexbase.com/})
+			\item  Authorea
+			(\url{https://www.authorea.com/})
+		\end{itemize}
+	\end{frame}	
+	\begin{frame}
+		\frametitle{Sample Documents}
+		%\framesubtitle{subtitle}
+		\begin{itemize}
+\item Lecture Note :\href{run:documents/Chapter 04.pdf}{Electrical Machines and Drives Lecture Note}
+\item Exam :\href{run:documents/Electricity Final II.pdf}{Final Exam}
+\item Lab Manual :\href{run:documents/Electrical Engineering Lab I.pdf}{Lab Manual}
+\item application letter:\href{run:documents/application letter.pdf}{application letter}	
+\item Poster:\href{run:documents/Poster.pdf}{Training Poster }
+\item Proposal:\href{run:documents/proposal.pdf}{Training Proposal }
+
+		\end{itemize}
+	\end{frame}
+	%========================================================
+	% WRITE COMPILE VIEW
+	%========================================================
+	
+	\begin{frame}{The \LaTeX{} Write--Compile--View Cycle}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				box/.style={
+					draw,
+					rounded corners=12pt,
+					minimum width=3.6cm,
+					minimum height=1.7cm,
+					align=center,
+					font=\large\bfseries,
+					text=white,
+					blur shadow
+				},
+				arrow/.style={
+					-{Stealth[length=4mm,width=3mm]},
+					line width=1.5pt,
+					draw=DarkGray
+				}
+				]
+				
+				\node[
+				box,
+				fill=DBUBlue
+				] (write) {
+					\faEdit\\[3pt]
+					WRITE\\
+					\scriptsize LaTeX Source
+				};
+				
+				\node[
+				box,
+				fill=DBUGreen,
+				right=2.5cm of write
+				] (compile) {
+					\faCogs\\[3pt]
+					COMPILE\\
+					\scriptsize Process Source
+				};
+				
+				\node[
+				box,
+				fill=DBUPurple,
+				below=2.5cm of compile
+				] (view) {
+					\faFilePdf\\[3pt]
+					VIEW\\
+					\scriptsize PDF Output
+				};
+				
+				\draw[arrow]
+				(write.east)
+				--
+				node[above,font=\small\bfseries]
+				{Compile}
+				(compile.west);
+				
+				\draw[arrow]
+				(compile.south)
+				--
+				node[right,font=\small\bfseries]
+				{Generate PDF}
+				(view.north);
+				
+				\draw[
+				arrow,
+				rounded corners=15pt
+				]
+				(view.west)
+				-- ++(-2cm,0)
+				-- ++(0,2.5cm)
+				-- (write.south);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+		\vspace{0.1cm}
+		
+		\begin{center}
+			\large
+			\textbf{WRITE $\rightarrow$ COMPILE $\rightarrow$ VIEW
+				$\rightarrow$ REVIEW $\rightarrow$ EDIT}
+		\end{center}
+		
+	\end{frame}
+		\begin{frame}{What Happens During Compilation?}
+		
+		When we click \textbf{Compile}, the following process takes place:
+		
+		\begin{enumerate}
+			\item The compiler reads the \texttt{.tex} source file.
+			
+			\item \LaTeX\, commands are interpreted.
+			
+			\item Text and mathematical expressions are typeset.
+			
+			\item Figures and tables are processed.
+			
+			\item References and cross-references are resolved.
+			
+			\item The final PDF is generated.
+		\end{enumerate}
+		
+		\vspace{0.3cm}
+		
+		\begin{center}
+			
+			\begin{tikzpicture}[
+				box/.style={
+					draw,
+					rounded corners=7pt,
+					minimum width=3cm,
+					minimum height=1cm,
+					align=center
+				},
+				arrow/.style={
+					-{Stealth},
+					thick
+				}
+				]
+				
+				\node[box,fill=DBUBlue!15]
+				(tex) {\texttt{document.tex}};
+				
+				\node[box,fill=DBUGreen!15,right=1.5cm of tex]
+				(latex) {\LaTeX{} Compiler};
+				
+				\node[box,fill=DBUPurple!15,right=1.5cm of latex]
+				(pdf) {\texttt{document.pdf}};
+				
+				\draw[arrow] (tex) -- (latex);
+				\draw[arrow] (latex) -- (pdf);
+				
+			\end{tikzpicture}
+			
+		\end{center}
+		
+	\end{frame}
+		\begin{frame}[fragile]{Source Code vs. PDF Output}
+		
+		\begin{columns}
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{LaTeX Source}
+\begin{lstlisting}
+\section{Introduction}
+					
+LaTeX is useful for 
+academic writing.
+				
+\begin{equation}
+	E = mc^2
+\end{equation}
+\end{lstlisting}
+			\end{block}
+			
+			\column{0.48\textwidth}
+			
+			\begin{block}{PDF Output}
+				
+				\textbf{1 Introduction}
+				
+				LaTeX is useful for
+				academic writing.
+				
+				\vspace{0.3cm}
+				
+				\[
+				E = mc^2
+				\]
+				
+			\end{block}
+			
+		\end{columns}
+		
+		\vspace{0.3cm}
+		
+		\begin{center}
+			\textbf{The source describes the document;
+				LaTeX creates the typeset result.}
+		\end{center}
+		
+	\end{frame}
+	
+	%========================================================
+	% FIRST DOCUMENT
+	%========================================================
+	
+	\begin{frame}[fragile]{Your First LaTeX Document}
+		
+\begin{lstlisting}
+\documentclass{article}
+			
+\begin{document}
+				
+Hello, World!
+				
+This is my first LaTeX document.
+				
+\end{document}
+\end{lstlisting}
+		
+		\vspace{0.2cm}
+		
+		\begin{block}{Three Essential Elements}
+			\begin{enumerate}
+				\item Document class
+				\item Beginning of the document
+				\item End of the document
+			\end{enumerate}
+		\end{block}
+		
+	\end{frame}
+	
+	%========================================================
+	% DOCUMENT STRUCTURE
+	%========================================================
+	
+	\begin{frame}[fragile]{Basic Structure of a \LaTeX{} Document}
+		
+\begin{lstlisting}
+\documentclass[12pt,a4paper]{article}			
+% Preamble
+\usepackage{amsmath}
+\usepackage{graphicx}			
+\title{My Academic Document}
+\author{Your Name}
+\date{\today}			
+\begin{document}
+				
+\maketitle
+				
+\section{Introduction}	
+			
+Your content goes here.
+				
+\end{document}
+\end{lstlisting}
+		
+	\end{frame}
+	
+	%========================================================
+	% PREAMBLE
+	%========================================================
+	
+	\begin{frame}{Understanding the Preamble}
+		
+		The area between		
+		\begin{center}
+			\texttt{\textbackslash documentclass\{...\}}
+		\end{center}		
+		and		
+		\begin{center}
+			\texttt{\textbackslash begin\{document\}}
+		\end{center}		
+		is called the \textbf{preamble}.		
+		\vspace{0.1cm}		
+		\begin{block}{The Preamble Can Define}
+			{\footnotesize \begin{itemize}
+				\item Document class
+				\item Packages
+				\item Page layout
+				\item Fonts
+				\item Colors
+				\item Custom commands
+				\item Document information
+			\end{itemize}}
+		\end{block}
+		
+	\end{frame}
+	
+	%========================================================
+	% DOCUMENT CLASSES
+	%========================================================
+	
+	\begin{frame}{Common Document Classes}
+		
+		\begin{table}
+			\centering
+			\begin{tabular}{lll}
+				\toprule
+				\textbf{Class} & \textbf{Purpose} & \textbf{Typical Use}\\
+				\midrule
+				\texttt{article} & Short documents & Papers\\
+				\texttt{report} & Large reports & Thesis\\
+				\texttt{book} & Books & Textbooks\\
+				\texttt{beamer} & Presentations & Slides\\
+				\texttt{exam} & Examinations & Tests\\
+				\texttt{moderncv}&CV&resume\\
+				\texttt{letter}&letter&letters\\
+				\texttt{tikzposter}&Posters&Poster\\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.2cm}		
+		\begin{alertblock}{Training Focus}
+			For academic writing exercises, we will primarily use
+			the \texttt{article/report} class.
+		\end{alertblock}
+		
+	\end{frame}
+	
+	%========================================================
+	% COMMANDS
+	%========================================================
+	
+	\begin{frame}[fragile]{LaTeX Commands}
+		
+		Most LaTeX commands begin with a backslash:
+		
+\begin{lstlisting}
+\section{Introduction}
+			
+\textbf{Important text}
+			
+\emph{Emphasized text}
+			
+\textit{Italic text}
+			
+\underline{Underlined text}
+\end{lstlisting}
+		
+		\vspace{0.3cm}
+		
+		General structure:
+		
+		\begin{center}
+			\Large
+			\texttt{\textbackslash command[options]\{argument\}}
+		\end{center}
+		
+	\end{frame}
+	
+	%========================================================
+	% ENVIRONMENTS
+	%========================================================
+	
+	\begin{frame}[fragile]{LaTeX Environments}
+		
+		An environment defines a specific region of a document.
+		
+\begin{lstlisting}
+\begin{environment}
+Content goes here
+\end{environment}
+\end{lstlisting}
+		
+		\vspace{0.3cm}
+		
+		Common environments:
+		
+		\begin{columns}
+			
+			\column{0.48\textwidth}
+			
+			\begin{itemize}
+				\item \texttt{itemize}
+				\item \texttt{enumerate}
+				\item \texttt{figure}
+				\item \texttt{table}
+			\end{itemize}
+			
+			\column{0.48\textwidth}
+			
+			\begin{itemize}
+				\item \texttt{equation}
+				\item \texttt{align}
+				\item \texttt{tabular}
+				\item \texttt{abstract}
+			\end{itemize}
+			
+		\end{columns}
+		
+	\end{frame}
+	
+	%========================================================
+	% SPECIAL CHARACTERS
+	%========================================================
+	
+	\begin{frame}{Special Characters in LaTeX}
+		
+		Some characters have special meanings.
+		
+		\begin{table}
+			\centering
+			\begin{tabular}{cc}
+				\toprule
+				\textbf{Character} & \textbf{Command}\\
+				\midrule
+				\texttt{\%} & \texttt{\textbackslash\%}\\
+				\texttt{\$} & \texttt{\textbackslash\$}\\
+				\texttt{\&} & \texttt{\textbackslash\&}\\
+				\texttt{\#} & \texttt{\textbackslash\#}\\
+				\texttt{\_} & \texttt{\textbackslash\_}\\
+				\texttt{\{} & \texttt{\textbackslash\{}\\
+				\texttt{\}} & \texttt{\textbackslash\}}\\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\begin{alertblock}{Example}
+			To display 50\%, write:
+			\texttt{50\textbackslash\%}
+		\end{alertblock}
+		
+	\end{frame}
+	
+	%========================================================
+	% COMMENTS
+	%========================================================
+	
+	\begin{frame}[fragile]{Comments in LaTeX}
+		
+		Use the percent symbol \texttt{\%} to create comments.
+		
+\begin{lstlisting}
+% This is a comment.
+			
+\section{Introduction}
+			
+This text appears in the PDF.
+			
+% This text does not appear in the PDF.
+\end{lstlisting}
+	
+		\begin{block}{Why Use Comments?}
+			\begin{itemize}
+				\item Explain source code
+				\item Add reminders
+				\item Organize large documents
+				\item Temporarily disable code
+			\end{itemize}
+		\end{block}
+		
+	\end{frame}
+	
+	%========================================================
+	% FILE TYPES
+	%========================================================
+	
+	\begin{frame}{Important LaTeX File Types}
+		
+		\begin{table}
+			\centering
+			\begin{tabular}{ll}
+				\toprule
+				\textbf{Extension} & \textbf{Purpose}\\
+				\midrule
+				\texttt{.tex} & LaTeX source file\\
+				\texttt{.pdf} & Final document\\
+				\texttt{.bib} & Bibliography database\\
+				\texttt{.sty} & Package/style file\\
+				\texttt{.cls} & Document class\\
+				\texttt{.png/.jpg} & Images\\
+				\bottomrule
+			\end{tabular}
+		\end{table}
+		
+		\vspace{0.4cm}
+		
+		\begin{center}
+			\Large
+			\textbf{The \texttt{.tex} file is your main working document.}
+		\end{center}
+		
+	\end{frame}
+%	\begin{frame}
+%		\frametitle{How \LaTeX ~ Works}
+%		%\framesubtitle{subtitle}
+%		
+%		\begin{figure}
+%			\centering
+%			\includegraphics[width=0.4\linewidth]{working}
+%		\end{figure}
+%		\begin{enumerate}
+%			\item Write: Create a plain text file with LaTeX commands
+%			\item Compile: Run LaTeX to process your document
+%			\item Output: Get a beautiful PDF (or other formats)
+%		\end{enumerate}
+%	\end{frame}
+	%------------------------------------------------
+
+	%------------------------------------------------
+	\section{First Document}
+	\begin{frame}[fragile]{Creating Your First Document}
+		
+		\small
+		
+		\begin{verbatim}
+			\documentclass{article}
+			
+			\begin{document}
+				
+				Hello World!
+				
+			\end{document}
+		\end{verbatim}
+		
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{Document Class}
+		\transboxin
+		\begin{itemize}
+			\item Type of document
+			\item Use of appropriate class
+			\item Syntax
+			\begin{verbatim}
+				\documentclass{article} %report,book,exam,beamer,letter
+			\end{verbatim}
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}[fragile]\frametitle{Document Information}
+		\transboxin
+		\begin{itemize}
+			\item Title
+			\begin{verbatim}
+				\title{Mastering \LaTeX\, for Reasearch Writing }
+			\end{verbatim}
+			\item  Author
+			\begin{verbatim}
+				\author{Your Name }
+			\end{verbatim}
+			\item  Date 
+			\begin{verbatim}
+				\date{\today} %September 11,2026
+			\end{verbatim}
+			
+		\end{itemize}
+	\end{frame}
+	
+	
+	%------------------------------------------------
+%	\begin{frame}{Compilation Process}
+%		
+%		
+%		%\begin{figure}
+%		%	\centering
+%		%	\includegraphics[width=0.7\linewidth]{timages/working}
+%		%\end{figure}
+%		\begin{center}
+%			\smartdiagram[sequence diagram]{write.tex file,latex compiler,pdf output}
+%		\end{center}
+%		\begin{enumerate}
+%			\item Write: Create a plain text file with \LaTeX~ commands and save the file.
+%			\item Compile: Run \LaTeX~ to process the document and correct errors if any.
+%			\item Output: Get a beautiful PDF (or other formats)
+%		\end{enumerate}
+%	\end{frame}
+	
+	%------------------------------------------------
+	\section{\LaTeX~Compiler}
+	
+	\begin{frame}{Compilation Engines}
+		A \LaTeX~ compiler(engine) transforms the .tex source files into the final output format(PDF)
+		\begin{itemize}
+			
+			\item pdfLaTeX--The most common and widely supported compiler.
+			
+			\item XeLaTeX--A modern engine with excellent font supports
+			
+			\item LuaLaTeX--The newest engine with embedded Lua scripting.
+			
+		\end{itemize}
+		
+		\vspace{0.3cm}
+		
+		Choose the engine depending on your project requirements.
+		
+	\end{frame}
+	\begin{frame}[fragile]\frametitle{\LaTeX\, commands}
+		\begin{itemize}
+			\item \LaTeX ~commands begin with a backslash($\backslash$), followed by big or small letters. 
+			\item Commands may have arguments, given in curly braces or in 	square brackets.
+			\item Calling a command looks like the following: 
+			\begin{verbatim}
+				\command[optional argument]{argument} 
+			\end{verbatim}
+			\item There could be several arguments, each of them in braces or brackets. 
+			\item Arguments in curly braces(\{....  \}) are mandatory.
+		\end{itemize}
+	\end{frame}
+	
+	
+	
+	\begin{frame}[fragile]\frametitle{First document \LaTeX \, code}
+		\transboxin
+		\begin{verbatim}
+			\documentclass{article}
+			\title{Creating first professional looking document in \LaTeX}
+			\author{Yimam Alemu }
+			\date{\today}
+			\begin{document}
+				\maketitle
+				My first \LaTeX document
+			\end{document}
+		\end{verbatim}
+	\end{frame}
+	%------------------------------------------------
+	\section*{Common Errors}
+		%========================================================
+	% COMMON ERRORS
+	%========================================================
+	
+	\begin{frame}{Common Beginner Errors}
+		
+		\begin{itemize}
+			\item Missing a closing brace \texttt{\}}
+			\item Misspelling a command
+			\item Forgetting \texttt{\textbackslash begin} or
+			\texttt{\textbackslash end}
+			\item Forgetting a required package
+			\item Incorrect file paths
+			\item Incorrect use of special characters
+			\item Ignoring compiler messages
+		\end{itemize}
+		
+		\vspace{0.4cm}
+		
+		\begin{alertblock}{A Useful Troubleshooting Routine}
+			\begin{center}
+				\textbf{
+					Read the error
+					$\rightarrow$
+					Locate the line
+					$\rightarrow$
+					Correct the code
+					$\rightarrow$
+					Compile again
+				}
+			\end{center}
+		\end{alertblock}
+		
+	\end{frame}
+	\begin{frame}[fragile]{Common Errors}		
+		\begin{itemize}			
+			\item Missing braces			
+			\item Missing \verb|\end{document}|		
+		\item Undefined commands		
+		\item Missing packages		
+		\item Wrong compiler selection		
+		\item File not found		
+	\end{itemize}	
+	\begin{center}
+		
+		{\color{purple} \scalebox{4}[4]{\faPenSquare}}\\ [0.2cm]
+		{\Large \color{purple} Demo!}
+		
+	\end{center}
+	\end{frame}
+	
+	%------------------------------------------------
+	\section*{Practical Activity}
+	
+	\begin{frame}{Exercise}
+	
+	Create a one-page document that contains:
+	
+	\begin{itemize}
+		
+		\item Title
+		
+		\item Author
+		
+		\item Date
+		
+		\item Select PdfLaTeX,LuaLaTeX,XeLaTeX,LaTeX,LaTeXmk compilers
+		
+	\end{itemize}
+	
+	Compile successfully and generate a PDF.
+	
+	\end{frame}
+	
+	%------------------------------------------------
+	\section*{Summary}
+	
+	\begin{frame}{Summary}
+	\begin{block}{\LaTeX}
+		\begin{itemize}
+			\item 	\LaTeX~ is more than just a typesetting system – it’s a different philosophy of document creation.
+			\item Instead of fighting with formatting while you write, you focus on your content and let \LaTeX{} handle the professional presentation.
+			\item \textcolor{purple}{"\LaTeX\, is powerful, mastering it will save time in academic writing!"} 
+		\end{itemize}
+	\end{block}
+	
+	
+	\end{frame}
+	
+	\begin{frame}[c]{}
+	\transduration{2}
+	\begin{center}
+		{\huge \color{black} \textbf{Thank You!}}
+	\end{center}
+	\begin{figure}[h!]
+		\centering
+		\includegraphics[scale=0.2]{emoji1}
+	\end{figure}
+	\end{frame}
+	
+	
+	
+	
+	
+
+	
+
+
+
+
+%------------------------------------------------
+
+
+%------------------------------------------------
+
+\end{document}
